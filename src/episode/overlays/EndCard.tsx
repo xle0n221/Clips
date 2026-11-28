@@ -3,7 +3,7 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { CAPTION_FONT } from "./fonts";
 
 /** Drehbuch-Feld `endCard` (KnowToon-Prompt STEP 6): letzte `seconds` s, Suchleiste tippt `handle`, darunter `cta`. */
-export type EndCardSpec = { readonly handle: string; readonly cta: string; readonly seconds?: number; readonly accent?: string; /** Bild, ab dem getippt wird (Standard 10) */ readonly typeFrom?: number };
+export type EndCardSpec = { readonly handle: string; readonly cta: string; readonly seconds?: number; readonly accent?: string; /** Bild, ab dem getippt wird (Standard 10) */ readonly typeFrom?: number; /** große Frage über der Suchleiste (TRX vs Raptor R, 28.11.2026); ohne = wie bisher */ readonly title?: string };
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
@@ -54,6 +54,25 @@ export const EndCard: React.FC<{ readonly spec: EndCardSpec }> = ({ spec }) => {
         );
       })}
       <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", flexDirection: "column", gap: 54, paddingBottom: 160 }}>
+        {spec.title ? (
+          <div
+            style={{
+              fontFamily: CAPTION_FONT,
+              fontWeight: 900,
+              fontSize: 118,
+              lineHeight: 1.02,
+              color: "#FFFFFF",
+              textAlign: "center",
+              maxWidth: 960,
+              WebkitTextStroke: "12px #000",
+              paintOrder: "stroke",
+              transform: `scale(${interpolate(frame, [0, 4, 8], [0.7, 1.06, 1], clamp)})`,
+              marginBottom: 10,
+            }}
+          >
+            {spec.title}
+          </div>
+        ) : null}
         <div
           style={{
             width: 900,

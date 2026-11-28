@@ -17,7 +17,7 @@ import { Cover, coverClear, coverFrames } from "./overlays/Cover";
 import { EndCard } from "./overlays/EndCard";
 import { FilmLook } from "./overlays/FilmLook";
 import { OnScreenText } from "./overlays/OnScreenText";
-import { CutFlash, Grade, Sticker } from "./overlays/Effects";
+import { CutFlash, Grade, StatCard, Sticker } from "./overlays/Effects";
 import { loadCaptionFont } from "./overlays/fonts";
 import { hudBottom } from "./overlays/Hud";
 import { EpisodeOverlays, emphMap } from "./overlays/Overlays";
@@ -233,13 +233,16 @@ export const Episode: React.FC<Props> = ({ episode, timeline: rawTimeline, capti
               durationInFrames={ends[i] - starts[i]}
               layout="none"
             >
-              <SceneRunner
-                episode={episode}
-                id={s.id}
-                start={starts[i]}
-                duration={ends[i] - starts[i]}
-                beats={beatsOf(s.id)}
-              />
+              {/* Wortzeiten auch für 3D-Szenen (Lippen, TRX vs Raptor R 28.11.2026); bisherige 3D-Szenen lesen den Kontext nicht */}
+              <Kit2DContext.Provider value={{ captions, fps, start: starts[i] }}>
+                <SceneRunner
+                  episode={episode}
+                  id={s.id}
+                  start={starts[i]}
+                  duration={ends[i] - starts[i]}
+                  beats={beatsOf(s.id)}
+                />
+              </Kit2DContext.Provider>
             </Sequence>
           ))}
           </CameraRigContext.Provider>
@@ -288,6 +291,16 @@ export const Episode: React.FC<Props> = ({ episode, timeline: rawTimeline, capti
           const keep = Boolean(cfg?.stickerStack) && nextJ - fromJ < 45;
           return { from: fromJ, keep, dur: Math.max(10, Math.min(keep ? Infinity : nextJ - fromJ, sceneEnd - fromJ, cfg?.stickerMax?.[cj.sticker!] ?? 54, until)) };
         };
+        if (cfg?.statCards) {
+          const from = toF(c.atMs);
+          const next = stickers[i + 1] ? toF(stickers[i + 1].atMs) : Infinity;
+          const dur = Math.max(8, Math.min(cfg.statCards.frames ?? 36, next - from - 1));
+          return (
+            <Sequence key={`st-${i}`} from={from} durationInFrames={dur} layout="none">
+              <StatCard text={c.sticker!} accent={c.color ?? "#FFFFFF"} duration={dur} top={cfg.statCards.top ?? 760} />
+            </Sequence>
+          );
+        }
         const { from, dur } = durOf(i);
         const prev = i > 0 ? durOf(i - 1) : undefined;
         const shift = prev && prev.keep && prev.from + prev.dur > from ? 150 : 0;

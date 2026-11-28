@@ -379,6 +379,8 @@ def chatterbox_scenes(ep: dict, preset: dict | None, voice_id: str) -> dict[tupl
         spoken = apply_say(sc["text"].replace("*", ""), ep.get("years"), ep.get("say"))
         pieces = [x.strip() for x in spoken.split(PAUSE_MARK) if x.strip()]
         e = emotion_of(sc)
+        # Optional je Szene `voice` (28.11.2026, Dialog-Videos mit zwei Sprechern): eigene Klangvorlage; ohne = Episoden-Stimme
+        vid = resolve_voice(sc["voice"]).split("+")[0].split(":")[0] if sc.get("voice") else voice_id
         for i, p in enumerate(pieces):
             if e:
                 sents = []
@@ -388,14 +390,14 @@ def chatterbox_scenes(ep: dict, preset: dict | None, voice_id: str) -> dict[tupl
                 for s in [f for t in sentences(p) for f in split(t)]:
                     text = speakable(s)
                     seed = int(hashlib.sha1(text.encode()).hexdigest()[:8], 16)
-                    job = {"text": text, "voice": voice_id, "exaggeration": e["exag"], "cfg": e["cfg"], "temperature": e["temp"]}
+                    job = {"text": text, "voice": vid, "exaggeration": e["exag"], "cfg": e["cfg"], "temperature": e["temp"]}
                     sents.append((text, job, seed))
                 keys.append((sc["id"], i, sents, e))
             else:
                 d = sc.get("delivery", base["delivery"])
                 d = DELIVERY.get(d, DELIVERY["normal"]) if isinstance(d, str) else {**DELIVERY["normal"], **d}
                 ex = min(1.2, max(0.25, base["exaggeration"] + d.get("exag", 0.0)))
-                job = {"text": speakable(p), "voice": voice_id, "exaggeration": ex, "cfg": base["cfg"]}
+                job = {"text": speakable(p), "voice": vid, "exaggeration": ex, "cfg": base["cfg"]}
                 keys.append((sc["id"], i, {**job, "out": str(job_path(job))}, None))
 
     # Runde 0: alle Sätze mit Seed 0; dann Aussprache-Prüfung, durchgefallene Sätze mit neuem Seed erneut

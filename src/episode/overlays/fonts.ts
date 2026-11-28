@@ -48,3 +48,18 @@ export const useCaptionFontReady = () => {
   }, [ready, handle]);
   return ready;
 };
+
+/** Playfair Display 900 (OFL-1.1, @fontsource/playfair-display 5.1.1) – Serifen-Untertitel „word-serif-white“ (28.11.2026). */
+export const SERIF_FONT = "PlayfairDisplayBlack";
+let serifLoading: Promise<void> | null = null;
+export const loadSerifFont = () => {
+  if (!serifLoading) {
+    const handle = delayRender("Serifenschrift laden");
+    const font = new FontFace(SERIF_FONT, `url('${staticFile("fonts/playfair-display-latin-900-normal.woff2")}') format('woff2')`, { weight: "900" });
+    serifLoading = font.load().then((f) => {
+      document.fonts.add(f);
+      continueRender(handle);
+    });
+  }
+  return serifLoading;
+};

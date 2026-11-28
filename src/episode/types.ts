@@ -79,7 +79,7 @@ export type Timeline = {
   /** Handlungs-Phrase je Szene (Drehbuch-Feld `scenes[].onScreen`, oberes Drittel, ganze Szene); ohne = keine */
   onScreen?: Record<string, string>;
   /** End-Card nach der letzten Szene (Drehbuch-Feld `endCard`, overlays/EndCard.tsx); verlängert das Video um `seconds` */
-  endCard?: { handle: string; cta: string; seconds?: number; accent?: string };
+  endCard?: { handle: string; cta: string; seconds?: number; accent?: string; title?: string };
 };
 
 export type CoverSpec = { text: string; sub?: string; frames?: number };

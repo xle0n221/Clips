@@ -146,6 +146,19 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={calculateEpisodeMetadata}
       />
 
+      {/* „TRX vs Raptor R“ (KnowToon, 28.11.2026): 3D-Cartoon-Dialog, stilisierte Pickups ohne Logos (scenes/trx*.tsx) */}
+      <Composition
+        id="TrxRaptor"
+        component={Episode}
+        width={1080}
+        height={1920}
+        fps={EPISODE_FPS}
+        durationInFrames={EPISODE_FPS * 70}
+        schema={episodeSchema}
+        defaultProps={{ episode: "trx-raptor" }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+
       {/* „In This City, You Pay With Time“ (KnowToon): Cinematic 3D, eigene Klotzfiguren (scenes/zeitwelt*.tsx) */}
       <Composition
         id="ZeitWelt"

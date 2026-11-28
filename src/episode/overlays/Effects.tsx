@@ -152,3 +152,47 @@ export const Grade: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/**
+ * Stat-Einblendung (EpisodeConfig `statCards`, TRX vs Raptor R 28.11.2026): fette serifenlose Schrift, Weiß auf
+ * halbtransparentem Schwarz, mittleres Drittel; ploppt auf dem gesprochenen Zahlwort ein (Feder), schmaler Farbstreifen
+ * links = Seite (Orange Raptor R, Schwarz/Grau TRX), blendet in 5 Bildern aus.
+ */
+export const StatCard: React.FC<{ readonly text: string; readonly accent: string; readonly duration: number; readonly top: number }> = ({
+  text,
+  accent,
+  duration,
+  top,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const fontReady = useCaptionFontReady();
+  if (!fontReady) return null;
+  const enter = spring({ frame, fps, config: { damping: 11, stiffness: 260 } });
+  const exit = interpolate(frame, [duration - 5, duration], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const fontSize = Math.min(150, fitText({ text, withinWidth: 820, fontFamily: CAPTION_FONT, fontWeight: 900, letterSpacing: "-3px" }).fontSize);
+  const bar = accent === "#111111" ? "#9AA3AE" : accent;
+  return (
+    <AbsoluteFill style={{ alignItems: "center", paddingTop: top }}>
+      <div
+        style={{
+          transform: `scale(${(0.6 + 0.4 * enter) * (0.9 + 0.1 * exit)})`,
+          opacity: Math.min(1, enter * 1.4) * exit,
+          background: "rgba(0,0,0,0.62)",
+          borderLeft: `18px solid ${bar}`,
+          borderRadius: 18,
+          padding: "14px 46px 18px 40px",
+          fontFamily: CAPTION_FONT,
+          fontWeight: 900,
+          fontSize,
+          color: "#FFFFFF",
+          whiteSpace: "nowrap",
+          letterSpacing: -3,
+          textShadow: "0 4px 18px rgba(0,0,0,0.6)",
+        }}
+      >
+        {text}
+      </div>
+    </AbsoluteFill>
+  );
+};

@@ -7,7 +7,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { CAPTION_FONT } from "./fonts";
+import { CAPTION_FONT, loadSerifFont, SERIF_FONT } from "./fonts";
 
 // Referenzvideos: 1–3 kurze Wörter pro Einblendung, Wechsel ca. alle 0,15–0,55 s.
 const COMBINE_MS = 320;
@@ -270,6 +270,7 @@ export const Captions: React.FC<{
   if (variant === "word-by-word-yellow")
     return <WordCaptions captions={captions} emph={emph} fps={fps} bottom={bottom} yellow />;
   if (variant === "word-red") return <WordCaptions captions={captions} emph={emph} fps={fps} bottom={bottom} yellow red />;
+  if (variant === "word-serif-white") return <SerifCaptions captions={captions} fps={fps} bottom={bottom} />;
   if (mode === "word") return <WordCaptions captions={captions} emph={emph} fps={fps} bottom={bottom} />;
   return <PageCaptions captions={captions} emph={emph} fps={fps} />;
 };
@@ -341,6 +342,56 @@ const PageCaptions: React.FC<{
                   : undefined
               }
             />
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* „word-serif-white“ (TRX vs Raptor R, 28.11.2026): Wort für Wort, Weiß, fette Serifenschrift (Playfair Display 900),   */
+/* schwarze Kontur 8 px, unteres Drittel, Pop 85 % → 100 % in 3 Bildern. Flüche erscheinen als „f—“ / „sh—“.            */
+/* ------------------------------------------------------------------ */
+const censor = (t: string) => t.replace(/^fuck/i, "f—").replace(/^shit/i, "sh—");
+const SerifWord: React.FC<{ readonly text: string; readonly bottom: number }> = ({ text, bottom }) => {
+  const frame = useCurrentFrame();
+  const pop = interpolate(frame, [0, 3], [0.85, 1], { extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: bottom }}>
+      <div
+        style={{
+          fontFamily: SERIF_FONT,
+          fontWeight: 900,
+          fontSize: 108,
+          lineHeight: 1,
+          color: "#FFFFFF",
+          whiteSpace: "nowrap",
+          WebkitTextStroke: "16px #000",
+          paintOrder: "stroke",
+          textShadow: "0 6px 0 rgba(0,0,0,0.85), 0 0 22px rgba(0,0,0,0.6)",
+          transform: `scale(${pop})`,
+        }}
+      >
+        {text}
+      </div>
+    </AbsoluteFill>
+  );
+};
+const SerifCaptions: React.FC<{ readonly captions: Caption[]; readonly fps: number; readonly bottom: number }> = ({ captions, fps, bottom }) => {
+  loadSerifFont();
+  const words = captions.filter((c) => c.text.trim() !== "");
+  return (
+    <AbsoluteFill>
+      {words.map((w, i) => {
+        const next = words[i + 1];
+        const from = Math.round((w.startMs / 1000) * fps);
+        const endMs = next ? Math.min(next.startMs, w.endMs + 300) : w.endMs + 400;
+        const dur = Math.max(4, Math.round((endMs / 1000) * fps) - from);
+        const text = censor(w.text.trim().replace(/^["“]+/, "").replace(/["”.,:;?!…]+$/, ""));
+        return (
+          <Sequence key={i} from={from} durationInFrames={dur} layout="none">
+            <SerifWord text={text} bottom={bottom} />
           </Sequence>
         );
       })}

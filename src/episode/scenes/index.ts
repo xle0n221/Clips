@@ -29,6 +29,7 @@ import { SCROLL_CONFIG, SCROLL_SCENES } from "./scroll";
 import { SCHNECKE_CONFIG, SCHNECKE_SCENES } from "./schnecke";
 import { HANGOUT_CONFIG, HANGOUT_SCENES } from "./hangout";
 import { TAUSCH_CONFIG, TAUSCH_SCENES } from "./tausch";
+import { TRX_CONFIG, TRX_SCENES } from "./trx";
 import type { FilmLookSpec } from "../overlays/FilmLook";
 
 // Szenen-IDs = "id" in episodes/solar-system.json
@@ -78,6 +79,7 @@ export const SCENE_SETS: Record<string, Record<string, React.FC>> = {
   "schnecken-stadt": SCHNECKE_SCENES,
   "hangout-stadt": HANGOUT_SCENES,
   "tausch-stadt": TAUSCH_SCENES,
+  "trx-raptor": TRX_SCENES,
   "apple-ipod": APPLE_SCENES,
 };
 
@@ -124,6 +126,9 @@ export type EpisodeConfig = {
   readonly onScreenPlate?: boolean;
   /** End-Card: Tippen beginnt ab diesem Bild (Standard 10) */
   readonly endCardTypeFrom?: number;
+  /** Sticker als Stat-Einblendung zeichnen (TRX vs Raptor R, 28.11.2026): Weiß auf halbtransparentem Schwarz, serifenlos fett,
+   *  Mitte des Bildes (`top` px), steht `frames` Bilder (Standard 36 = 1,2 s) oder bis zum nächsten Sticker */
+  readonly statCards?: { readonly top?: number; readonly frames?: number };
 };
 export const EPISODE_CONFIG: Record<string, EpisodeConfig> = {
   "earth-without-humans": { look: "2d", transitions: EARTH_TRANSITIONS, hud2d: { freezeBeat: "barFreeze" }, coverArt: EarthCoverArt },
@@ -151,6 +156,7 @@ export const EPISODE_CONFIG: Record<string, EpisodeConfig> = {
   "schnecken-stadt": SCHNECKE_CONFIG,
   "hangout-stadt": HANGOUT_CONFIG,
   "tausch-stadt": TAUSCH_CONFIG,
+  "trx-raptor": TRX_CONFIG,
   "apple-ipod": APPLE_CONFIG,
 };
 export const configFor = (episode: string): EpisodeConfig | undefined => EPISODE_CONFIG[episode];

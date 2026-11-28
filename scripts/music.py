@@ -33,10 +33,10 @@ from itertools import pairwise
 import numpy as np
 
 SR = 44100
-MOODS = ("dark", "hype", "funny", "epic", "chill", "upbeat")
+MOODS = ("dark", "hype", "funny", "epic", "chill", "upbeat", "drill")
 ALIASES = {"cinematic": "epic", "trap": "dark", "rnb": "chill", "r&b": "chill", "lofi": "chill", "rap": "hype"}
-DEFAULT_BPM = {"dark": 140, "hype": 148, "funny": 100, "epic": 88, "chill": 82}
-KEYS = {"dark": 5, "hype": 7, "funny": 5, "epic": 2, "chill": 3}  # Tonklasse: f, g, F, d, Es
+DEFAULT_BPM = {"dark": 140, "hype": 148, "funny": 100, "epic": 88, "chill": 82, "drill": 145}
+KEYS = {"dark": 5, "hype": 7, "funny": 5, "epic": 2, "chill": 3, "drill": 0}  # Tonklasse: f, g, F, d, Es
 TARGET_LUFS = -18.3  # K-Näherung; ffmpeg-ebur128 misst damit ≈ −19 LUFS wie der alte Loop (12.11.2026)
 
 
@@ -267,6 +267,9 @@ BANKS = {
         [(0, "m11"), (5, "m9"), (8, "maj9"), (7, "7b9")],
         [(0, "m9"), (10, "9"), (8, "maj7"), (7, "sus9")],
         [(8, "maj7"), (10, "9"), (0, "m9"), (0, "m11")],
+    ],
+    "drill": [
+        [(0, "m7"), (8, "maj7"), (5, "m7"), (7, "7b9")],   # c – As – f – G (gen_drill nutzt die Folge fest)
     ],
     "chill": [
         [(5, "maj7"), (4, "m7"), (2, "m9"), (0, "maj9")],
@@ -633,8 +636,107 @@ def gen_chill(mix, s, key, prog, rng, kit):
             mix.add("drums", t0 + s.beat * 3.5, kit.rim, 0.14)
 
 
-BASS_GAIN = {"dark": 0.5, "hype": 0.5, "funny": 0.9, "epic": 0.5, "chill": 0.75}  # Messung 12.11.2026, s. werkzeugbau.md
-GEN = {"dark": gen_dark, "hype": gen_hype, "funny": gen_funny, "epic": gen_epic, "chill": gen_chill}
+def slide808(f0, f1, dur, at=0.6, glide=0.14, drive=1.6):
+    """Drill-808 mit hörbarem Slide: hält f0, gleitet ab `at` (Anteil) in `glide` s auf f1; Sättigung etwas kräftiger."""
+    t = _t(dur)
+    t1 = at * dur
+    x = np.clip((t - t1) / glide, 0, 1)
+    f = f0 + (f1 - f0) * (x * x * (3 - 2 * x))
+    f = f * (1 + 0.3 * np.exp(-t * 50))
+    sig = np.sin(2 * np.pi * np.cumsum(f) / SR)
+    env = np.minimum(1, t / 0.004) * np.exp(-t * 0.55) * np.minimum(1, (t[-1] - t) / 0.03)
+    return _lp(np.tanh(drive * sig) / np.tanh(drive) * env, 520)
+
+
+def gen_drill(mix, s, key, prog, rng, kit):
+    """Dunkler Drill (TRX vs Raptor R, 28.11.2026): 145 BPM Half-Time (Snare auf 3), gleitende 808, Hi-Hat-Rolls/Triolen,
+    unheimliche Moll-Glocke mit leicht verstimmtem Klavier, eigene Melodie (Seed). Raster ab 0 s (kein Intro).
+    `s.plan` (optional): drops [s] = 808-Schlag + Kick + Crash, davor 0,25 s Luft; full (a, b) = Montage, alles voll
+    (Rolls je halber Takt, offene Hats, Gegenstimme); calm (a, b) = Zeitlupe, nur Glocke/Fläche + ein langer 808;
+    outro s = ab hier kein Schlagzeug/808 mehr, Glocke klingt aus."""
+    plan = s.plan or {}
+    drops = sorted(plan.get("drops", []))
+    full = plan.get("full", (-1, -1))
+    calm = plan.get("calm", (-1, -1))
+    outro = plan.get("outro", 1e9)
+    bar_len, beat = s.bar, s.beat
+    st = beat / 4
+    # Melodie: 2-taktiges Glocken-Motiv in Moll (harmonisch: große Septime als „unheimlicher“ Leitton), Seed-abhängig
+    scale = (0, 2, 3, 5, 7, 8, 11, 12, 14, 15)
+    steps = [0, 3, 6, 8, 10, 14, 16, 19, 22, 24, 27, 30]
+    motif = [(steps[i], scale[int(rng.integers(0, len(scale)))]) for i in range(len(steps))]
+    motif[0] = (0, 7)
+    motif[6] = (16, 8)
+    bass_deg = [0, 8, 5, 7]  # Cm – Ab – Fm – G
+    hat_pat = [0, 2, 4, 5, 6, 8, 10, 12, 13, 14]
+    in_ = lambda t, ab: ab[0] <= t < ab[1]
+    nb = int(np.ceil(mix.n / SR / bar_len)) + 1
+    for bar in range(nb):
+        t0 = bar * bar_len
+        if t0 >= mix.n / SR:
+            break
+        deg = bass_deg[(bar // 2) % 4]
+        root = 36 + key + deg
+        is_calm = in_(t0 + 0.01, calm) or t0 >= outro
+        # Fläche + Klavier (verstimmt gedoppelt) je 2 Takte
+        if bar % 2 == 0:
+            ch = [root + 24, root + 27 + (1 if deg == 7 else 0), root + 31]
+            mix.add("music", t0, pad([_hz(m) for m in ch], bar_len * 2, rng, fc=650, att=0.5), 0.045)
+            for k, m in enumerate(ch):
+                for det in (-0.08, 0.08):
+                    mix.add("music", t0 + k * 0.02, keys(_hz(m + det), bar_len * 1.6), 0.028)
+        # Glocke (in der Montage eine Oktave höher gedoppelt)
+        half = (bar % 2) * 16
+        for stp, deg_m in motif:
+            if half <= stp < half + 16:
+                tj = t0 + (stp - half) * st
+                m = 72 + key + deg_m
+                mix.add("music", tj, bell(_hz(m), 1.3), 0.075)
+                if in_(tj, full):
+                    mix.add("music", tj, bell(_hz(m + 12), 0.8), 0.04)
+        if is_calm:
+            continue
+        # Schlagzeug: Kick 0 + 10 (+7 jeder 2. Takt), Snare/Clap auf 3 (Step 8), Ghost-Snare Step 15 jeder 2. Takt
+        for stp in (0, 10) + ((7,) if bar % 2 else ()):
+            mix.add("drums", t0 + stp * st, kit.kick, 0.5)
+            mix.kicks.append(t0 + stp * st)
+        mix.add("drums", t0 + 8 * st, kit.clap, 0.32)
+        mix.add("drums", t0 + 8 * st, kit.snare, 0.26)
+        if bar % 2:
+            mix.add("drums", t0 + 15 * st, kit.snare, 0.12)
+        hot = in_(t0 + 0.01, full)
+        for stp in hat_pat:
+            mix.add("drums", t0 + stp * st, kit.hat, 0.2 if stp % 4 == 0 else 0.13)
+        # Triolen-Rolls: am Taktende immer, in der Montage zusätzlich in der Taktmitte; 32tel-Roll jeder 4. Takt
+        kit.roll(mix, t0 + 14 * st, 2 * st, 6 if bar % 4 == 3 else 3, 0.2)
+        if hot:
+            kit.roll(mix, t0 + 6 * st, 2 * st, 4, 0.2)
+            mix.add("drums", t0 + 4 * st, kit.ohat, 0.1)
+            mix.add("drums", t0 + 12 * st, kit.ohat, 0.1)
+        # 808: Grundton auf 1, Slide auf Step 10 (Quinte/Oktave/kleine Septime), in der Montage zusätzlicher Slide
+        nxt = 36 + key + bass_deg[((bar + 1) // 2) % 4]
+        up = (7, 12, 10, 12)[bar % 4]
+        mix.add("bass", t0, slide808(_hz(root), _hz(root + up), 10 * st, at=0.7), 0.62)
+        mix.add("bass", t0 + 10 * st, slide808(_hz(root + up), _hz(nxt), 6 * st, at=0.55), 0.5)
+        if hot:
+            mix.add("bass", t0 + 14 * st, slide808(_hz(root + 12), _hz(root), 2 * st, at=0.2, glide=0.08), 0.35)
+    # Drops: 808-Schlag (lang), Kick, Crash-Rauschen; davor 0,25 s Luft (Musik + Drums leiser)
+    for d in drops:
+        i0 = int(max(0, d - 0.25) * SR)
+        i1 = int(d * SR)
+        for b in ("drums", "bass", "music"):
+            mix.bus[b][i0:i1] *= np.linspace(1, 0.15, i1 - i0) if i1 > i0 else 1
+        r = 36 + key
+        mix.add("bass", d, slide808(_hz(r + 12), _hz(r), 2.4, at=0.02, glide=0.25, drive=2.2), 0.95)
+        mix.add("drums", d, kit.kick, 0.9)
+        mix.add("drums", d, kit.taiko, 0.35)
+        mix.add("fx", d, _hp(rng.standard_normal(int(SR * 1.6)), 4000, 2) * np.exp(-_t(1.6) * 3.2), 0.12)
+        if d > 1:
+            mix.add("fx", d - 1.6, riser(1.6, rng), 0.07)
+
+
+BASS_GAIN = {"dark": 0.5, "hype": 0.5, "funny": 0.9, "epic": 0.5, "chill": 0.75, "drill": 0.7}  # Messung 12.11.2026, s. werkzeugbau.md
+GEN = {"dark": gen_dark, "hype": gen_hype, "funny": gen_funny, "epic": gen_epic, "chill": gen_chill, "drill": gen_drill}
 
 
 # ---------------------------------------------------------------- Mastering
@@ -665,12 +767,14 @@ def describe(mood: str, seed: int, bpm: float | None = None) -> dict:
     rng = np.random.default_rng(seed)
     nuance = 1 + float(rng.uniform(-0.03, 0.03))
     key = (KEYS[mood] + int(rng.integers(-2, 3))) % 12
+    if mood == "drill":  # Vorgabe c-Moll (Paket TRX vs Raptor R)
+        key = KEYS["drill"]
     var = int(rng.integers(0, len(BANKS[mood])))
     names = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
     return {
         "mood": mood,
         "bpm": round(bpm or DEFAULT_BPM[mood] * nuance, 1),
-        "key": names[key] + (" minor" if mood in ("dark", "hype", "epic") else " major"),
+        "key": names[key] + (" minor" if mood in ("dark", "hype", "epic", "drill") else " major"),
         "chords": " – ".join(names[(key + d) % 12] + q for d, q in BANKS[mood][var]),
         "_rng": rng, "_key": key, "_var": var,
     }
@@ -697,7 +801,7 @@ def render(seconds: float, mood: str, bpm: float | None = None, seed: int = 0, s
     music = mix.bus["music"] + 0.25 * wet
     # Sidechain-Pumpen (dezent) auf die Musik
     duck = np.ones(mix.n)
-    depth = {"chill": 0.35, "dark": 0.25, "hype": 0.3, "funny": 0.15, "epic": 0.2}[mood]
+    depth = {"chill": 0.35, "dark": 0.25, "hype": 0.3, "funny": 0.15, "epic": 0.2, "drill": 0.2}[mood]
     shape = 1 - depth * np.exp(-_t(0.3) / 0.09)
     for k in mix.kicks:
         i = int(k * SR)
