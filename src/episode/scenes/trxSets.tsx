@@ -1157,7 +1157,7 @@ export const MudSet: React.FC<{ readonly frame: number }> = ({ frame }) => (
 );
 
 /** Strand mit Dünen im Abendlicht, Meer hinten, Sonne im Gegenlicht. */
-export const BeachSet: React.FC<{ readonly frame: number }> = ({ frame }) => (
+export const BeachSet: React.FC<{ readonly frame: number; readonly jumpDune?: boolean }> = ({ frame, jumpDune = true }) => (
   <>
     <Fill color="#FFE4CC" />
     <Atmos bg="#F4A27A" fog={[35, 150]} sky="#FFE0C0" ground="#C9935E" hemi={0.85} keyLight={{ pos: [-25, 14, -30], color: "#FFD2A0", intensity: 2.6 }} rim={{ pos: [-15, 6, -40], color: "#FF9E6A", intensity: 3 }} />
@@ -1169,7 +1169,7 @@ export const BeachSet: React.FC<{ readonly frame: number }> = ({ frame }) => (
     </mesh>
     {/* Dünen */}
     {[
-      [0, 0, 0, 3.2, 9],
+      ...(jumpDune ? [[0, 0, 0, 3.2, 9]] : []),
       [-14, 0, -6, 4.5, 12],
       [16, 0, -10, 5, 14],
       [-30, 0, -18, 6, 16],

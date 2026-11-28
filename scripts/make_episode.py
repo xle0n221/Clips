@@ -532,7 +532,17 @@ def elevenlabs_scenes(ep: dict) -> dict[str, np.ndarray]:
         with tempfile.TemporaryDirectory() as tmp:
             wav = Path(tmp) / "a.wav"
             subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp3), "-ar", str(SAMPLE_RATE), "-ac", "1", str(wav)], check=True)
-            out[sc["id"]] = sf.read(str(wav), dtype="float32")[0]
+            y = sf.read(str(wav), dtype="float32")[0]
+        # Rand-Stille der Zeile kürzen (gemessen 0,15–0,48 s je Zeile), 60 ms vorn / 150 ms Ausklang behalten;
+        # innere Stillen > 0,55 s auf 0,45 s (tighten_pauses, −40 dB) – kein Strecken, Tonhöhe/Tempo unverändert
+        hop = SAMPLE_RATE // 100
+        n = len(y) // hop
+        db = 20 * np.log10(np.sqrt(np.mean(y[: n * hop].reshape(n, hop).astype(np.float64) ** 2, axis=1)) + 1e-9)
+        on = np.nonzero(db > db.max() - 40)[0]
+        if len(on):
+            a, b = max(0, (on[0] - 6) * hop), min(len(y), (on[-1] + 16) * hop)
+            y = y[a:b]
+        out[sc["id"]] = tighten_pauses(y, 0.55, 0.45)
     return out
 
 

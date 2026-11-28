@@ -96,7 +96,7 @@
      "word": "fuck"
     }
    ],
-   "tts": "[deadpan, slow] Yo lil bro... Raptor R got seven-twenty horsepower, on everything. [low chuckle] TRX only seven-oh-two... fuck outta here."
+   "tts": "[deadpan] Yo lil bro, Raptor R got seven-twenty horsepower, on everything. TRX only seven-oh-two, fuck outta here."
   },
   {
    "id": "b1",
@@ -117,7 +117,7 @@
      "word": "shit"
     }
    ],
-   "tts": "[laughs] Big dawg, you trippin', yeah yeah! TRX got more torque, that shit hit harder off the line, you dig?"
+   "tts": "[hyped] Big dawg, you trippin', yeah yeah! TRX got more torque, that shit hit harder off the line, you dig?"
   },
   {
    "id": "a2",
@@ -147,7 +147,7 @@
      "word": "That's"
     }
    ],
-   "tts": "[mumbling] ...Mad weak talk, folks. Raptor R tow eighty-seven hundred pounds... your TRX only eighty-one hundred. [deadpan] That's a L."
+   "tts": "[mumbling] Mad weak talk, folks. Raptor R tow eighty-seven hundred pounds, your TRX only eighty-one hundred. That's a L."
   },
   {
    "id": "b2",
@@ -193,7 +193,7 @@
      "word": "bang"
     }
    ],
-   "tts": "[slow] ...Ford ain't even posted one. But Raptor R like four hundred pounds lighter... that's why it floats in the dunes. [muttering] Bang."
+   "tts": "[slow] Ford ain't even posted one. But Raptor R like four hundred pounds lighter, that's why it floats in the dunes. Bang."
   },
   {
    "id": "b3",
@@ -212,35 +212,6 @@
     }
    ],
    "tts": "[laughs] Payload fourteen hundred versus my thirteen-ten, so what, slime? Nobody buyin' these to haul no gravel!"
-  },
-  {
-   "id": "a4",
-   "voice": "wLp1JveirOHq0RNQdlZU",
-   "text": "Raptor R rollin' 37-inch tires. We turnt, lil bro.",
-   "cues": [
-    {
-     "word": "37-inch",
-     "sticker": "37\" TIRES",
-     "color": "#FF6A13"
-    },
-    {
-     "beat": "we",
-     "word": "we"
-    }
-   ],
-   "tts": "[low chuckle] ...Raptor R rollin' thirty-seven inch tires. We turnt, lil bro."
-  },
-  {
-   "id": "b4",
-   "voice": "R7fHKAHuSz39r9bDcuYu",
-   "text": "TRX bed one inch longer, bum ass! Take that, yeah yeah!",
-   "cues": [
-    {
-     "beat": "take",
-     "word": "Take"
-    }
-   ],
-   "tts": "[whiny] TRX bed one inch longer, bum ass! Take that, yeah yeah!"
   },
   {
    "id": "a5",
@@ -267,45 +238,7 @@
      "word": "I'm"
     }
    ],
-   "tts": "[deadpan] You payin' 'bout ninety-six grand... I'm payin' a hundred twelve. I'm payin' for the seven-twenty, ion even care."
-  },
-  {
-   "id": "b5",
-   "voice": "R7fHKAHuSz39r9bDcuYu",
-   "text": "Bro, they dropped a new TRX already, Edmunds got it at 102,590, I'm cooked but I'm coppin'!",
-   "cues": [
-    {
-     "word": "102,590",
-     "sticker": "NEW TRX: $102,590",
-     "color": "#111111"
-    },
-    {
-     "beat": "cooked",
-     "word": "cooked"
-    }
-   ],
-   "tts": "[fast] Bro, they dropped a new TRX already, Edmunds got it at a hundred two, five-ninety, I'm cooked but I'm coppin'!"
-  },
-  {
-   "id": "a6",
-   "voice": "wLp1JveirOHq0RNQdlZU",
-   "text": "And your 702 one? Done since '24. That's a museum piece, lil bro, frame it.",
-   "cues": [
-    {
-     "word": "'24",
-     "sticker": "702 HP: ENDED 2024",
-     "color": "#FF6A13"
-    },
-    {
-     "beat": "museum",
-     "word": "museum"
-    },
-    {
-     "beat": "frame",
-     "word": "frame"
-    }
-   ],
-   "tts": "[slow] ...An' your seven-oh-two one? Done since twenty-four. That's a museum piece, lil bro... frame it."
+   "tts": "[deadpan] You payin' 'bout ninety-six grand, I'm payin' a hundred twelve. I'm payin' for the seven-twenty, ion even care."
   },
   {
    "id": "b6",
@@ -320,7 +253,7 @@
    "tts": "[hyped] Say less, big dawg, we settlin' this on the dirt! Comment who wins!"
   }
  ],
- "note": "v1 (28.11.2026, Nutzer: 'Mach es als 3D-Cartoon', Paket docs/paket-trx-vs-raptor-r.md). Nutzer 28.11. (2): Story länger/detaillierter, Slang, max. 1:06–1:08 → Ziel 67 s inkl. End-Card 3 s; zwei Zusatzrunden b5/a6 nur mit Fakten aus der Paket-Notiz (neuer TRX 102.590 $ laut Edmunds, 702-PS-Generation endete MJ 2024); Montage 5 s vor b3 (pauseBeforeMs), Zeitlupe 4,5 s nach b5 (Szene 'slowmo' per scripts/trx_timeline.py). 'say' nur für die Aussprache, Untertitel zeigen Ziffern; Flüche in den Untertiteln als f—/sh— (captionStyle word-serif-white).",
+ "note": "v1 (28.11.2026, Nutzer: 'Mach es als 3D-Cartoon', Paket docs/paket-trx-vs-raptor-r.md). Nutzer 28.11. (2): Story länger/detaillierter, Slang, max. 1:06–1:08 → Ziel 67 s inkl. End-Card 3 s; zwei Zusatzrunden b5/a6 nur mit Fakten aus der Paket-Notiz (neuer TRX 102.590 $ laut Edmunds, 702-PS-Generation endete MJ 2024); Montage 5 s vor b3 (pauseBeforeMs), Zeitlupe 4,5 s nach b5 (Szene 'slowmo' per scripts/trx_timeline.py). 'say' nur für die Aussprache, Untertitel zeigen Ziffern; Flüche in den Untertiteln als f—/sh— (captionStyle word-serif-white). | Nutzer 28.11. (Weg 2): b4/b5/a6 gestrichen, TAY-Zeilen gestrafft, Ziel 67 s. a4 (37-inch, ungeprüft) gestrichen für ≤ 68 s.",
  "elevenlabs": {
   "status": "freigegeben vom Nutzer 28.11.2026 („nimm die 2 Stimmen passt“) – nur für diesen Clip",
   "engine": "ElevenLabs Text to Dialogue",

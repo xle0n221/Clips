@@ -60,7 +60,8 @@ export const Intro: React.FC = () => {
         <Supercharger frame={frame * 1} speed={sp} label="RAPTOR R" />
       </group>
       <Spray t={frame - 8} origin={[-1.2, -0.6, 0.7]} dir={[0.12, 0.08, 0.1]} spread={0.25} count={70} color="#FFB347" size={0.09} g={0.002} life={20} additive seed={3} />
-      <pointLight position={[0, 1, 3]} color="#FFB06A" intensity={10} distance={9} />
+      <pointLight position={[0, 1, 3]} color="#FFB06A" intensity={22} distance={10} />
+      <pointLight position={[2, 3, 4]} color="#FFFFFF" intensity={12} distance={10} />
       <S f={frame} len={duration} a={frameOn([0, 0.2, 0.4], 3.6, 0.45, 0.5, [0.25, 0.2, 1])} b={frameOn([0, 0.2, 0.4], 2.6, 0.45, 0.5, [0.15, 0.15, 1])} shake={0.06} ease="out" />
     </>
   );
@@ -105,8 +106,8 @@ export const A1: React.FC = () => {
     const tap = Math.abs(Math.sin((f / 8) * Math.PI));
     return (
       <>
-        <DirtWorld frame={frame} a={{ talk: t, position: [3.4, 0, 2.2], rotation: [0, -0.9, 0], reach: [0.2, 1.2 + tap * 0.25], bend: [0.2, 0.5], look: -0.4 }} />
-        <S f={f} len={len} a={frameOn([3.2, 2.5, 1.5], 3.4, 0.5, 0.5, [0.7, 0.35, 1])} b={frameOn([3.2, 2.5, 1.5], 3.0, 0.5, 0.5, [0.6, 0.3, 1])} />
+        <DirtWorld frame={frame} a={{ talk: t, position: [3.6, 0, 2.3], rotation: [0, 0.35, 0], reach: [0.2, 1.0 + tap * 0.3], spread: [0.1, -0.5], bend: [0.2, 0.5], look: -0.3 }} />
+        <S f={f} len={len} a={frameOn([3.4, 2.4, 1.9], 3.8, 0.5, 0.5, [0.45, 0.25, 1])} b={frameOn([3.4, 2.4, 1.9], 3.3, 0.5, 0.5, [0.4, 0.2, 1])} />
       </>
     );
   }
@@ -288,13 +289,13 @@ export const A3: React.FC = () => {
     return (
       <>
         <BeachSet frame={frame} />
-        <Truck kind="raptor" frame={frame} position={[j.x, j.y, 2]} pitch={j.pitch} spin={-j.x / 0.95} />
-        <Spray t={slow ? f * 0.4 + 20 : f - 6} origin={[0, 1.6, 2]} dir={[-0.1, 0.28, 0.12]} spread={0.4} count={260} color={T.sand} size={0.3} g={slow ? 0.003 : 0.01} life={70} seed={31} opacity={0.9} />
+        <Truck kind="raptor" frame={frame} position={[j.x, j.y, 3.2]} pitch={j.pitch} spin={-j.x / 0.95} />
+        <Spray t={slow ? f * 0.4 + 20 : f - 6} origin={[0, 1.6, 3.2]} dir={[-0.1, 0.28, 0.12]} spread={0.4} count={260} color={T.sand} size={0.3} g={slow ? 0.003 : 0.01} life={70} seed={31} opacity={0.9} />
         <S
           f={f}
           len={len}
-          a={slow ? frameOn([j.x, j.y + 2, 2], 9, 0.45, 0.5, [0.2, -0.25, 1]) : frameOn([0, 3.5, 2], 15, 0.5, 0.5, [0.25, -0.05, 1])}
-          b={slow ? frameOn([j.x + 1, j.y + 2, 2], 8, 0.45, 0.5, [0.15, -0.28, 1]) : frameOn([2, 3.5, 2], 13, 0.5, 0.5, [0.2, -0.05, 1])}
+          a={slow ? frameOn([j.x, j.y + 2, 3.2], 9, 0.45, 0.5, [0.2, -0.25, 1]) : frameOn([j.x * 0.85, 3.2, 3.2], 13, 0.5, 0.5, [0.25, -0.05, 1])}
+          b={slow ? frameOn([j.x + 1, j.y + 2, 3.2], 8, 0.45, 0.5, [0.15, -0.28, 1]) : frameOn([j.x * 0.85, 3.2, 3.2], 13, 0.5, 0.5, [0.2, -0.05, 1])}
           shake={slow ? 0.01 : 0.05}
           ease="linear"
         />
@@ -304,7 +305,7 @@ export const A3: React.FC = () => {
   const nod = i === 3 ? Math.sin(Math.min(1, f / 12) * Math.PI) * 0.18 : 0;
   return (
     <>
-      <BeachSet frame={frame} />
+      <BeachSet frame={frame} jumpDune={false} />
       <Truck kind="raptor" frame={frame} position={[0, 0, -1]} yaw={-0.3} />
       <Dude who="a" frame={frame} position={[2.6, 0, 2.6]} rotation={[0, -0.25, 0]} seed={2} talk={t} lean={-0.08} reach={[0.1, 0.1]} spread={[0.12, 0.12]} nod={nod} />
       <S
@@ -688,14 +689,14 @@ export const Slowmo: React.FC = () => {
   return (
     <>
       <DirtSet frame={frame * 0.3} sunX={0} />
-      <Truck kind="raptor" frame={frame * 0.25} position={[1.95, 0, zz]} yaw={yaw} spin={-zz / 0.95} bounce={bounce(0)} dirt={0.3} />
-      <Truck kind="trx" frame={frame * 0.25} position={[-1.95, 0, zz - 0.8]} yaw={yaw} spin={-zz / 0.95} bounce={bounce(2)} dirt={0.3} />
+      <Truck kind="raptor" frame={frame * 0.25} position={[2.75, 0, zz]} yaw={yaw} spin={-zz / 0.95} bounce={bounce(0)} dirt={0.3} />
+      <Truck kind="trx" frame={frame * 0.25} position={[-2.75, 0, zz - 0.8]} yaw={yaw} spin={-zz / 0.95} bounce={bounce(2)} dirt={0.3} />
       {/* beide lehnen sich aus dem Fenster und lachen */}
-      <Dude who="a" frame={frame * 0.35} position={[3.3, 1.55, zz + 0.6]} rotation={[0, 0.35, -0.3]} scale={0.85} eyes="happy" mouth="grin" lean={-0.15} reach={[0.3, 1.4]} spread={[0.1, 0.9]} />
-      <Dude who="b" frame={frame * 0.35} position={[-3.3, 1.4, zz - 0.2]} rotation={[0, -0.35, 0.3]} scale={0.85} eyes="happy" mouth="grin" lean={-0.15} reach={[1.4, 0.3]} spread={[0.9, 0.1]} />
+      <Dude who="a" frame={frame * 0.35} position={[0.8, 0, zz + 1.6]} rotation={[0, -0.45, 0]} scale={0.95} eyes="happy" mouth="grin" lean={-0.15} reach={[1.4, 0.3]} spread={[0.9, 0.1]} />
+      <Dude who="b" frame={frame * 0.35} position={[-0.8, 0, zz + 1.2]} rotation={[0, 0.45, 0]} scale={0.95} eyes="happy" mouth="grin" lean={-0.15} reach={[0.3, 1.4]} spread={[0.1, 0.9]} />
       <Spray t={frame * 0.35 + 30} origin={[0, 0.5, zz - 5]} dir={[0, 0.05, -0.12]} spread={0.5} count={320} color={T.dust} size={1.1} g={-0.0002} life={200} seed={61} opacity={0.45} />
       <Drift frame={frame * 0.3} center={[0, 2.5, zz]} size={[20, 6, 14]} color="#FFE0B0" count={160} dot={0.12} opacity={0.6} speed={[0.01, 0.004, 0]} />
-      <S f={frame} len={duration} a={frameOn([0, 3.2, zz + 1], 14, 0.52, 0.5, [0, -0.04, 1])} b={frameOn([0, 3.2, zz + 1], 15.5, 0.52, 0.5, [0, -0.06, 1])} shake={0.008} ease="linear" />
+      <S f={frame} len={duration} a={frameOn([0, 3.0, zz + 1], 16, 0.52, 0.5, [0, -0.04, 1])} b={frameOn([0, 3.0, zz + 1], 17, 0.52, 0.5, [0, -0.06, 1])} shake={0.008} ease="linear" />
     </>
   );
 };
@@ -709,11 +710,7 @@ export const TRX_SCENES: Record<string, React.FC> = {
   a3: A3,
   montage: Montage,
   b3: B3,
-  a4: A4,
-  b4: B4,
   a5: A5,
-  b5: B5,
-  a6: A6,
   b6: B6,
   slowmo: Slowmo,
 };
@@ -728,15 +725,11 @@ export const TRX_CONFIG: EpisodeConfig = {
     a3: { kind: "whip", dir: -1 },
     montage: CUT,
     b3: { kind: "whip", dir: 1 },
-    a4: CUT,
-    b4: CUT,
     a5: { kind: "whip", dir: -1 },
-    b5: CUT,
-    a6: CUT,
     b6: { kind: "whip", dir: 1 },
     slowmo: CUT,
   },
   filmLook: { grain: 0.07, vignette: 0.45, dof: [0.1, 0.12, 5] },
-  statCards: { top: 700, frames: 36 },
+  statCards: { top: 330, frames: 36 },
   noHud: true,
 };

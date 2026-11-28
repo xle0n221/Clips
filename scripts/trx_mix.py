@@ -22,9 +22,9 @@ import music  # noqa: E402
 D = ROOT / "public" / "episodes" / "trx-raptor"
 SR = 48000
 CURSES = ("fuck", "shit")
-# Per Spektrum geortet (Vertonung 28.11.2026, natürliche Stimmen), relativ zum Whisper-Wortstart in ms: stumm von … bis.
-# fuck: f −100…−40, Vokal ab −20 → stumm ab +20 („fu…“ hörbar). shit: sh 0…+100, Vokal ab +120 → stumm ab +130 („shi…“).
-MUTE_MS = {"fuck": (20, 115), "shit": (130, 195)}
+# Per Spektrum geortet (ElevenLabs-Vertonung DRE/TAY 28.11.2026), relativ zum Whisper-Wortstart in ms: stumm von … bis.
+# fuck: f −30…+140, Vokal ab +170 → stumm ab +190 („fu…“ hörbar). shit: sh −30…+70, Vokal ab +90 → stumm ab +110.
+MUTE_MS = {"fuck": (190, 265), "shit": (110, 165)}
 
 # Schnitt-Anker wie in src/episode/scenes/trx.tsx (Wort, Anteil, n-tes Vorkommen) – für die Whooshes
 CUTS = {
@@ -34,11 +34,7 @@ CUTS = {
     "b2": [("on", 0.55, 1), ("Where", 0.75, 1)],
     "a3": [("But", 0.3, 1), ("floats", 0.65, 1), ("bang", 0.9, 1)],
     "b3": [("so", 0.45, 1), ("Nobody", 0.62, 1)],
-    "a4": [("we", 0.6, 1)],
-    "b4": [("bum", 0.45, 1), ("Take", 0.6, 1)],
     "a5": [("I'm", 0.35, 1), ("I'm", 0.65, 2)],
-    "b5": [("Edmunds", 0.4, 1), ("cooked", 0.72, 1)],
-    "a6": [("Done", 0.3, 1), ("museum", 0.58, 1), ("frame", 0.85, 1)],
     "b6": [("we", 0.35, 1), ("Comment", 0.7, 1)],
 }
 
