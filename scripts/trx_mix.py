@@ -139,15 +139,16 @@ def main() -> None:
 
     # --- Musik ---
     mstart, sstart = scen["montage"]["startMs"] / 1000, scen["slowmo"]["startMs"] / 1000
+    mlen = scen["montage"]["endMs"] / 1000 - mstart
     end_dialog = sstart + scen["slowmo"]["endMs"] / 1000 - sstart
-    plan = {"drops": [0.0, mstart, sstart], "full": (mstart, mstart + 5.0), "calm": (sstart + 0.4, end_dialog), "outro": end_dialog}
+    plan = {"drops": [0.0, mstart, sstart], "full": (mstart, mstart + mlen), "calm": (sstart + 0.4, end_dialog), "outro": end_dialog}
     mus = music.render(total, "drill", 145, seed=music.seed_from("trx-raptor"), plan=plan)
     mus = np.interp(np.arange(n) / SR, np.arange(len(mus)) / music.SR, mus)
     if len(mus) < n:
         mus = np.concatenate([mus, np.zeros(n - len(mus))])
     # Pegelkurve: unter dem Dialog leise (−14 dB), Kalt-Start/Montage/Zeitlupe voll, End-Card klingt aus
     gdb = np.full(n, -14.0)
-    for a, b in ((0, scen["intro"]["endMs"] / 1000), (mstart - 0.1, mstart + 5.0), (sstart - 0.1, end_dialog)):
+    for a, b in ((0, scen["intro"]["endMs"] / 1000), (mstart - 0.1, mstart + mlen), (sstart - 0.1, end_dialog)):
         gdb[int(a * SR):int(b * SR)] = 0.0
     k = int(0.12 * SR)
     gdb = np.convolve(np.pad(gdb, (k, k), mode="edge"), np.ones(2 * k + 1) / (2 * k + 1), "valid")[:n]
@@ -156,7 +157,7 @@ def main() -> None:
 
     # --- Motor-Brüllen auf den Drops + in der Montage, Whooshes je Schnitt ---
     fx = np.zeros(n)
-    for j, at in enumerate([0.0, mstart, mstart + 1.25, mstart + 4.2, sstart]):
+    for j, at in enumerate([0.0, mstart, mstart + mlen * 0.25, mstart + mlen * 0.84, sstart]):
         r = engine_roar(1.5 if j != 4 else 2.6, seed=j + 3, f1=150 if j else 120)
         if j == 4:  # Zeitlupe: tiefer, gedehnt
             r = lp(r, 1800)
@@ -169,7 +170,7 @@ def main() -> None:
         for w, frac, nth in lst:
             hits = [c for c in caps if t0 - 0.06 <= c["startMs"] / 1000 < t1 and norm(c["text"]) == norm(w)]
             cuts.append(hits[nth - 1]["startMs"] / 1000 if len(hits) >= nth else t0 + frac * (t1 - t0))
-    cuts += [mstart + 5.0 * k / 8 for k in range(1, 8)] + [sstart, scen["slowmo"]["endMs"] / 1000]
+    cuts += [mstart + mlen * k / 8 for k in range(1, 8)] + [sstart, scen["slowmo"]["endMs"] / 1000]
     for i, ct in enumerate(sorted(set(round(c, 3) for c in cuts))):
         if ct < 0.5:
             continue

@@ -21,8 +21,8 @@ D = ROOT / "public" / "episodes" / "trx-raptor"
 ORIG = ROOT / "out" / "trx-raptor-orig"
 INTRO_S = 1.0
 MONTAGE_GAP_S = 0.35
-MONTAGE_S = 5.0
-SLOWMO_S = 4.5
+MONTAGE_S = 3.5
+SLOWMO_S = 3.0
 # Klangfarbe je Sprecher (Drehbuch-Szenenfeld `voiceFx`): Stil-Archetypen, keine Nachbildung echter Stimmen.
 # A: −1,5 Halbtöne, Höhen gedämpft, etwas Brust (tief, genuschelt). B: +0,7 Halbtöne, Nasal-Anhebung, leichte Sättigung (rau).
 VOICE_FX = {
