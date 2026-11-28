@@ -439,11 +439,12 @@
     "source": "Voice Design (vom Nutzer in der ElevenLabs-App mit dem DRE-Prompt erzeugt)"
    },
    "TAY": {
-    "voice_id": "AwWYv2kUm0QA2uRZixFM",
-    "source": "Voice Design (erste Tay-Variante, Nutzer-Wahl)"
+    "voice_id": "wLp1JveirOHq0RNQdlZU",
+    "source": "Voice Design (zweite Tay-Variante, Nutzer-Wahl 28.11.2026)"
    }
   },
   "settings": "Standard (keine settings übergeben), output_format mp3_44100_128",
-  "probe": "out/stimmen-dre-tay/hoerprobe-dre-tay.mp3 (38,2 s, −16,1 LUFS, Spitze −1,7 dBFS, earshot p_real 0,97, Whisper 78/84 Wörter)"
+  "probe": "out/stimmen-dre-tay/hoerprobe-dre-tay2.mp3 (38,9 s, −16,2 LUFS, Spitze −1,7 dBFS, earshot p_real 0,98, Whisper 77/84 Wörter)",
+  "previousTay": "AwWYv2kUm0QA2uRZixFM (Version 1, ersetzt)"
  }
 }
