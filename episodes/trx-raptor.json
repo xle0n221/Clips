@@ -1,8 +1,8 @@
 {
  "id": "trx-raptor",
  "title": "TRX vs Raptor R",
- "engine": "chatterbox",
- "voice": "am_echo",
+ "engine": "elevenlabs",
+ "voice": "wLp1JveirOHq0RNQdlZU",
  "years": [],
  "say": {
   "1,400": "fourteen hundred",
@@ -23,7 +23,7 @@
  },
  "captionStyle": "word-serif-white",
  "speed": 1.0,
- "sceneGapMs": 0,
+ "sceneGapMs": 150,
  "narrator": {
   "max_speed": 1.0,
   "scene_gap_ms": 180,
@@ -54,8 +54,8 @@
   "why": "Nutzer-Vorgabe 28.11.2026: dunkler Drill, 145 BPM Half-Time, gleitende 808, Hi-Hat-Rolls, Moll-Glocke; eigenes Preset scripts/music.py 'drill', 808-Drops bei 0 / Montage / Zeitlupe, unter dem Dialog leise, in der Montage voll."
  },
  "narratorMood": {
-  "mood": "Stil-Vorbild (Nutzer 28.11.2026): entspannter, geerdeter Gesprächston eines jungen Typen aus L.A. wie eine Open-World-Spielfigur – natürlich, warm, emotional; Slang bleibt. A tiefer und gelassener, B höher, schneller, aufgedreht.",
-  "why": "Nutzer: vorherige Stimmen 'wie ein Roboter'. Ursache: doppeltes Zeit-/Tonhöhen-Strecken, Sättigung, gekappte Pausen, synthetische Vorlagen. Jetzt ohne jede Nachbearbeitung; Vorlagen per earshot realness gewählt: A am_echo (p_real 0,84, F0 102 Hz), B Chatterbox-Standardstimme 'default' (p_real 0,92, F0 146 Hz). Keine Nachbildung realer Sprecher."
+  "mood": "Dialog zweier Figuren: TAY (Raptor-Typ, South Side Chicago) tief, langsam, monoton, genuschelt; DRE (TRX-Typ, Südflorida) schnell, rau, nasal, Singsang, lacht beim Reden.",
+  "why": "Nutzer 28.11.2026: neue ElevenLabs-Voice-Design-Stimmen DRE + TAY (Version 2) freigegeben; Text to Dialogue eleven_v4, Audio-Tags je Zeile."
  },
  "style": {
   "look": "3d",
@@ -70,17 +70,7 @@
  "scenes": [
   {
    "id": "a1",
-   "voice": "am_echo",
-   "emotion": {
-    "exag": 0.5,
-    "cfg": 0.4,
-    "temp": 0.8,
-    "speed": 1.0,
-    "gap_ms": 380,
-    "comma_ms": 170,
-    "end_db": 2.0,
-    "gain_db": 0
-   },
+   "voice": "wLp1JveirOHq0RNQdlZU",
    "text": "Yo lil bro, Raptor R got 720 horsepower, on everything. TRX only 702, fuck outta here.",
    "cues": [
     {
@@ -105,22 +95,13 @@
      "beat": "fuck",
      "word": "fuck"
     }
-   ]
+   ],
+   "tts": "[deadpan, slow] Yo lil bro... Raptor R got seven-twenty horsepower, on everything. [low chuckle] TRX only seven-oh-two... fuck outta here."
   },
   {
    "id": "b1",
-   "voice": "default",
-   "emotion": {
-    "exag": 0.75,
-    "cfg": 0.45,
-    "temp": 0.85,
-    "speed": 1.0,
-    "gap_ms": 230,
-    "comma_ms": 100,
-    "end_db": 1.0,
-    "gain_db": 0.5
-   },
-   "text": "Big dawg, you tripping, yeah yeah. TRX got more torque, that shit hits harder off the line, you dig.",
+   "voice": "R7fHKAHuSz39r9bDcuYu",
+   "text": "Big dawg, you trippin', yeah yeah. TRX got more torque, that shit hit harder off the line, you dig?",
    "cues": [
     {
      "word": "torque",
@@ -135,22 +116,13 @@
      "beat": "shit",
      "word": "shit"
     }
-   ]
+   ],
+   "tts": "[laughs] Big dawg, you trippin', yeah yeah! TRX got more torque, that shit hit harder off the line, you dig?"
   },
   {
    "id": "a2",
-   "voice": "am_echo",
-   "emotion": {
-    "exag": 0.5,
-    "cfg": 0.4,
-    "temp": 0.8,
-    "speed": 1.0,
-    "gap_ms": 380,
-    "comma_ms": 170,
-    "end_db": 2.0,
-    "gain_db": 0
-   },
-   "text": "Mad weak talk, folks. Raptor R tows 8,700 pounds, your TRX only 8,100. That's a L.",
+   "voice": "wLp1JveirOHq0RNQdlZU",
+   "text": "Mad weak talk, folks. Raptor R tow 8,700 pounds, your TRX only 8,100. That's a L.",
    "cues": [
     {
      "word": "8,700",
@@ -174,22 +146,13 @@
      "beat": "that",
      "word": "That's"
     }
-   ]
+   ],
+   "tts": "[mumbling] ...Mad weak talk, folks. Raptor R tow eighty-seven hundred pounds... your TRX only eighty-one hundred. [deadpan] That's a L."
   },
   {
    "id": "b2",
-   "voice": "default",
-   "emotion": {
-    "exag": 0.75,
-    "cfg": 0.45,
-    "temp": 0.85,
-    "speed": 1.0,
-    "gap_ms": 230,
-    "comma_ms": 100,
-    "end_db": 1.0,
-    "gain_db": 0.5
-   },
-   "text": "Edmunds ran my TRX 0 to 60 in 4.2, on my mama. Where your time at, clown?",
+   "voice": "R7fHKAHuSz39r9bDcuYu",
+   "text": "Edmunds ran my TRX 0 to 60 in 4.2, on my mama! Where your time at, clown?",
    "cues": [
     {
      "word": "4.2",
@@ -204,22 +167,13 @@
      "beat": "where",
      "word": "Where"
     }
-   ]
+   ],
+   "tts": "[fast, hyped] Edmunds ran my TRX zero to sixty in four point two, on my mama! Where your time at, clown?"
   },
   {
    "id": "a3",
-   "voice": "am_echo",
-   "emotion": {
-    "exag": 0.5,
-    "cfg": 0.4,
-    "temp": 0.8,
-    "speed": 1.0,
-    "gap_ms": 380,
-    "comma_ms": 170,
-    "end_db": 2.0,
-    "gain_db": 0
-   },
-   "text": "Ford ain't even posted one. But Raptor R like 400 pounds lighter, that's why it floats in the dunes, bang.",
+   "voice": "wLp1JveirOHq0RNQdlZU",
+   "text": "Ford ain't even posted one. But Raptor R like 400 pounds lighter, that's why it floats in the dunes. Bang.",
    "cues": [
     {
      "word": "400",
@@ -238,23 +192,14 @@
      "beat": "bang",
      "word": "bang"
     }
-   ]
+   ],
+   "tts": "[slow] ...Ford ain't even posted one. But Raptor R like four hundred pounds lighter... that's why it floats in the dunes. [muttering] Bang."
   },
   {
    "id": "b3",
-   "voice": "default",
+   "voice": "R7fHKAHuSz39r9bDcuYu",
    "pauseBeforeMs": 3500,
-   "emotion": {
-    "exag": 0.75,
-    "cfg": 0.45,
-    "temp": 0.85,
-    "speed": 1.0,
-    "gap_ms": 230,
-    "comma_ms": 100,
-    "end_db": 1.0,
-    "gain_db": 0.5
-   },
-   "text": "Payload 1,400 versus my 1,310, so what, slime? Nobody buying these to haul gravel.",
+   "text": "Payload 1,400 versus my 1,310, so what, slime? Nobody buyin' these to haul no gravel!",
    "cues": [
     {
      "word": "1,400",
@@ -265,22 +210,13 @@
      "beat": "nobody",
      "word": "Nobody"
     }
-   ]
+   ],
+   "tts": "[laughs] Payload fourteen hundred versus my thirteen-ten, so what, slime? Nobody buyin' these to haul no gravel!"
   },
   {
    "id": "a4",
-   "voice": "am_echo",
-   "emotion": {
-    "exag": 0.5,
-    "cfg": 0.4,
-    "temp": 0.8,
-    "speed": 1.0,
-    "gap_ms": 380,
-    "comma_ms": 170,
-    "end_db": 2.0,
-    "gain_db": 0
-   },
-   "text": "Raptor R rolling 37-inch tires, we turnt, lil bro.",
+   "voice": "wLp1JveirOHq0RNQdlZU",
+   "text": "Raptor R rollin' 37-inch tires. We turnt, lil bro.",
    "cues": [
     {
      "word": "37-inch",
@@ -291,43 +227,25 @@
      "beat": "we",
      "word": "we"
     }
-   ]
+   ],
+   "tts": "[low chuckle] ...Raptor R rollin' thirty-seven inch tires. We turnt, lil bro."
   },
   {
    "id": "b4",
-   "voice": "default",
-   "emotion": {
-    "exag": 0.75,
-    "cfg": 0.45,
-    "temp": 0.85,
-    "speed": 1.0,
-    "gap_ms": 230,
-    "comma_ms": 100,
-    "end_db": 1.0,
-    "gain_db": 0.5
-   },
-   "text": "TRX bed one inch longer, bum ass. Take that, yeah yeah.",
+   "voice": "R7fHKAHuSz39r9bDcuYu",
+   "text": "TRX bed one inch longer, bum ass! Take that, yeah yeah!",
    "cues": [
     {
      "beat": "take",
      "word": "Take"
     }
-   ]
+   ],
+   "tts": "[whiny] TRX bed one inch longer, bum ass! Take that, yeah yeah!"
   },
   {
    "id": "a5",
-   "voice": "am_echo",
-   "emotion": {
-    "exag": 0.5,
-    "cfg": 0.4,
-    "temp": 0.8,
-    "speed": 1.0,
-    "gap_ms": 380,
-    "comma_ms": 170,
-    "end_db": 2.0,
-    "gain_db": 0
-   },
-   "text": "You paying about 96 grand, I'm paying 112. I'm paying for the 720, ion even care.",
+   "voice": "wLp1JveirOHq0RNQdlZU",
+   "text": "You payin' 'bout 96 grand, I'm payin' 112. I'm payin' for the 720, ion even care.",
    "cues": [
     {
      "word": "96",
@@ -348,22 +266,13 @@
      "beat": "im",
      "word": "I'm"
     }
-   ]
+   ],
+   "tts": "[deadpan] You payin' 'bout ninety-six grand... I'm payin' a hundred twelve. I'm payin' for the seven-twenty, ion even care."
   },
   {
    "id": "b5",
-   "voice": "default",
-   "emotion": {
-    "exag": 0.75,
-    "cfg": 0.45,
-    "temp": 0.85,
-    "speed": 1.0,
-    "gap_ms": 230,
-    "comma_ms": 100,
-    "end_db": 1.0,
-    "gain_db": 0.5
-   },
-   "text": "Bro, they dropped a new TRX already, Edmunds got it at 102,590, I'm cooked but I'm copping.",
+   "voice": "R7fHKAHuSz39r9bDcuYu",
+   "text": "Bro, they dropped a new TRX already, Edmunds got it at 102,590, I'm cooked but I'm coppin'!",
    "cues": [
     {
      "word": "102,590",
@@ -374,21 +283,12 @@
      "beat": "cooked",
      "word": "cooked"
     }
-   ]
+   ],
+   "tts": "[fast] Bro, they dropped a new TRX already, Edmunds got it at a hundred two, five-ninety, I'm cooked but I'm coppin'!"
   },
   {
    "id": "a6",
-   "voice": "am_echo",
-   "emotion": {
-    "exag": 0.5,
-    "cfg": 0.4,
-    "temp": 0.8,
-    "speed": 1.0,
-    "gap_ms": 380,
-    "comma_ms": 170,
-    "end_db": 2.0,
-    "gain_db": 0
-   },
+   "voice": "wLp1JveirOHq0RNQdlZU",
    "text": "And your 702 one? Done since '24. That's a museum piece, lil bro, frame it.",
    "cues": [
     {
@@ -404,33 +304,25 @@
      "beat": "frame",
      "word": "frame"
     }
-   ]
+   ],
+   "tts": "[slow] ...An' your seven-oh-two one? Done since twenty-four. That's a museum piece, lil bro... frame it."
   },
   {
    "id": "b6",
-   "voice": "default",
-   "emotion": {
-    "exag": 0.75,
-    "cfg": 0.45,
-    "temp": 0.85,
-    "speed": 1.0,
-    "gap_ms": 230,
-    "comma_ms": 100,
-    "end_db": 1.0,
-    "gain_db": 0.5
-   },
-   "text": "Say less, big dawg, we settling this on the dirt. Comment who wins.",
+   "voice": "R7fHKAHuSz39r9bDcuYu",
+   "text": "Say less, big dawg, we settlin' this on the dirt. Comment who wins!",
    "cues": [
     {
      "beat": "comment",
      "word": "Comment"
     }
-   ]
+   ],
+   "tts": "[hyped] Say less, big dawg, we settlin' this on the dirt! Comment who wins!"
   }
  ],
  "note": "v1 (28.11.2026, Nutzer: 'Mach es als 3D-Cartoon', Paket docs/paket-trx-vs-raptor-r.md). Nutzer 28.11. (2): Story länger/detaillierter, Slang, max. 1:06–1:08 → Ziel 67 s inkl. End-Card 3 s; zwei Zusatzrunden b5/a6 nur mit Fakten aus der Paket-Notiz (neuer TRX 102.590 $ laut Edmunds, 702-PS-Generation endete MJ 2024); Montage 5 s vor b3 (pauseBeforeMs), Zeitlupe 4,5 s nach b5 (Szene 'slowmo' per scripts/trx_timeline.py). 'say' nur für die Aussprache, Untertitel zeigen Ziffern; Flüche in den Untertiteln als f—/sh— (captionStyle word-serif-white).",
  "elevenlabs": {
-  "status": "Hörprobe 28.11.2026 – NICHT freigegeben, Szenen nutzen noch Chatterbox",
+  "status": "freigegeben vom Nutzer 28.11.2026 („nimm die 2 Stimmen passt“) – nur für diesen Clip",
   "engine": "ElevenLabs Text to Dialogue",
   "model_id": "eleven_v4",
   "voices": {
@@ -443,8 +335,8 @@
     "source": "Voice Design (zweite Tay-Variante, Nutzer-Wahl 28.11.2026)"
    }
   },
-  "settings": "Standard (keine settings übergeben), output_format mp3_44100_128",
   "probe": "out/stimmen-dre-tay/hoerprobe-dre-tay2.mp3 (38,9 s, −16,2 LUFS, Spitze −1,7 dBFS, earshot p_real 0,98, Whisper 77/84 Wörter)",
-  "previousTay": "AwWYv2kUm0QA2uRZixFM (Version 1, ersetzt)"
+  "previousTay": "AwWYv2kUm0QA2uRZixFM (Version 1, ersetzt)",
+  "settingsNote": "Standard (keine settings übergeben), output_format mp3_44100_128"
  }
 }

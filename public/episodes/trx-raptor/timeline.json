@@ -1,82 +1,67 @@
 {
  "id": "trx-raptor",
  "title": "TRX vs Raptor R",
- "durationMs": 79510,
+ "durationMs": 93650,
  "scenes": [
   {
-   "id": "intro",
-   "startMs": 0,
-   "endMs": 800
-  },
-  {
    "id": "a1",
-   "startMs": 800,
-   "endMs": 9850
+   "startMs": 150,
+   "endMs": 10140
   },
   {
    "id": "b1",
-   "startMs": 9850,
-   "endMs": 15340
+   "startMs": 10140,
+   "endMs": 18290
   },
   {
    "id": "a2",
-   "startMs": 15340,
-   "endMs": 22990
+   "startMs": 18290,
+   "endMs": 27960
   },
   {
    "id": "b2",
-   "startMs": 22990,
-   "endMs": 28630
+   "startMs": 27960,
+   "endMs": 33790
   },
   {
    "id": "a3",
-   "startMs": 28630,
-   "endMs": 35420
-  },
-  {
-   "id": "montage",
-   "startMs": 35420,
-   "endMs": 38920
+   "startMs": 33790,
+   "endMs": 46640
   },
   {
    "id": "b3",
-   "startMs": 38920,
-   "endMs": 43920
+   "startMs": 46640,
+   "endMs": 54470
   },
   {
    "id": "a4",
-   "startMs": 43920,
-   "endMs": 48390
+   "startMs": 54470,
+   "endMs": 60380
   },
   {
    "id": "b4",
-   "startMs": 48390,
-   "endMs": 52240
+   "startMs": 60380,
+   "endMs": 66130
   },
   {
    "id": "a5",
-   "startMs": 52240,
-   "endMs": 59400
+   "startMs": 66130,
+   "endMs": 73800
   },
   {
    "id": "b5",
-   "startMs": 59400,
-   "endMs": 64080
+   "startMs": 73800,
+   "endMs": 80430
   },
   {
    "id": "a6",
-   "startMs": 64080,
-   "endMs": 70450
+   "startMs": 80430,
+   "endMs": 87940
   },
   {
    "id": "b6",
-   "startMs": 70450,
-   "endMs": 74010
-  },
-  {
-   "id": "slowmo",
-   "startMs": 74010,
-   "endMs": 77010
+   "startMs": 87940,
+   "endMs": 93050
   }
  ],
  "cues": [
@@ -84,190 +69,190 @@
    "sticker": "720 HP",
    "color": "#FF6A13",
    "scene": "a1",
-   "atMs": 3390
+   "atMs": 2560
   },
   {
    "sticker": "702 HP",
    "color": "#111111",
    "scene": "a1",
-   "atMs": 7570
+   "atMs": 7440
   },
   {
    "beat": "everything",
    "scene": "a1",
-   "atMs": 5370
+   "atMs": 4660
   },
   {
    "beat": "trx",
    "scene": "a1",
-   "atMs": 6790
+   "atMs": 6560
   },
   {
    "beat": "fuck",
    "scene": "a1",
-   "atMs": 8770
+   "atMs": 8940
   },
   {
    "sticker": "650 LB-FT",
    "color": "#111111",
    "scene": "b1",
-   "atMs": 12910
+   "atMs": 14820
   },
   {
    "beat": "trx",
    "scene": "b1",
-   "atMs": 12250
+   "atMs": 13720
   },
   {
    "beat": "shit",
    "scene": "b1",
-   "atMs": 13490
+   "atMs": 15880
   },
   {
    "sticker": "8,700 LBS",
    "color": "#FF6A13",
    "scene": "a2",
-   "atMs": 18530
+   "atMs": 21900
   },
   {
    "sticker": "8,100 LBS",
    "color": "#111111",
    "scene": "a2",
-   "atMs": 20910
+   "atMs": 25160
   },
   {
    "beat": "raptor",
    "scene": "a2",
-   "atMs": 17690
+   "atMs": 21080
   },
   {
    "beat": "your",
    "scene": "a2",
-   "atMs": 20010
+   "atMs": 24100
   },
   {
    "beat": "that",
    "scene": "a2",
-   "atMs": 21970
+   "atMs": 26640
   },
   {
    "sticker": "0-60: 4.2 S",
    "color": "#111111",
    "scene": "b2",
-   "atMs": 24990
+   "atMs": 30460
   },
   {
    "beat": "mama",
    "scene": "b2",
-   "atMs": 26250
+   "atMs": 31420
   },
   {
    "beat": "where",
    "scene": "b2",
-   "atMs": 26850
+   "atMs": 32240
   },
   {
    "sticker": "-400 LBS",
    "color": "#FF6A13",
    "scene": "a3",
-   "atMs": 31670
+   "atMs": 37620
   },
   {
    "beat": "but",
    "scene": "a3",
-   "atMs": 30770
+   "atMs": 36520
   },
   {
    "beat": "floats",
    "scene": "a3",
-   "atMs": 33730
+   "atMs": 40460
   },
   {
    "beat": "bang",
    "scene": "a3",
-   "atMs": 35070
+   "atMs": 42260
   },
   {
    "sticker": "1,400 vs 1,310 LBS",
    "color": "#111111",
    "scene": "b3",
-   "atMs": 39190
+   "atMs": 47980
   },
   {
    "beat": "nobody",
    "scene": "b3",
-   "atMs": 42150
+   "atMs": 52160
   },
   {
    "sticker": "37\" TIRES",
    "color": "#FF6A13",
    "scene": "a4",
-   "atMs": 44910
+   "atMs": 56820
   },
   {
    "beat": "we",
    "scene": "a4",
-   "atMs": 46490
+   "atMs": 58500
   },
   {
    "beat": "take",
    "scene": "b4",
-   "atMs": 50750
+   "atMs": 65560
   },
   {
    "sticker": "$96K",
    "color": "#111111",
    "scene": "a5",
-   "atMs": 53030
+   "atMs": 66940
   },
   {
    "sticker": "$112K",
    "color": "#FF6A13",
    "scene": "a5",
-   "atMs": 54650
+   "atMs": 69220
   },
   {
    "sticker": "720 HP",
    "color": "#FF6A13",
    "scene": "a5",
-   "atMs": 56770
+   "atMs": 71420
   },
   {
    "beat": "im",
    "scene": "a5",
-   "atMs": 54350
+   "atMs": 68920
   },
   {
    "sticker": "NEW TRX: $102,590",
    "color": "#111111",
    "scene": "b5",
-   "atMs": 61710
+   "atMs": 76940
   },
   {
    "beat": "cooked",
    "scene": "b5",
-   "atMs": 62830
+   "atMs": 78720
   },
   {
    "sticker": "702 HP: ENDED 2024",
    "color": "#FF6A13",
    "scene": "a6",
-   "atMs": 66370
+   "atMs": 83140
   },
   {
    "beat": "museum",
    "scene": "a6",
-   "atMs": 67750
+   "atMs": 84940
   },
   {
    "beat": "frame",
    "scene": "a6",
-   "atMs": 69690
+   "atMs": 87060
   },
   {
    "beat": "comment",
    "scene": "b6",
-   "atMs": 72950
+   "atMs": 91680
   }
  ],
  "cover": {

@@ -484,6 +484,58 @@ def chatterbox_scenes(ep: dict, preset: dict | None, voice_id: str) -> dict[tupl
         return res
 
 
+def elevenlabs_scenes(ep: dict) -> dict[str, np.ndarray]:
+    """Engine "elevenlabs" (28.11.2026, TRX vs Raptor R): je Szene eine Zeile über ElevenLabs Text to Dialogue
+    (POST /v1/text-to-dialogue, Modell `elevenlabs.model_id`, Stimme = Szenen-`voice`, Text = Szenen-`tts` mit Audio-Tags,
+    sonst `text`). Gesprächsfluss über previous_request_ids (bis 3). Schlüssel injiziert der Netzwerk-Proxy.
+    Zwischenspeicher out/el-cache (gleicher Text/Stimme/Modell = kein neuer Aufruf, keine Credits)."""
+    import urllib.error
+    import urllib.request
+
+    import soundfile as sf
+
+    cfg = ep.get("elevenlabs") or {}
+    model = cfg.get("model_id", "eleven_v4")
+    cache = ROOT / "out" / "el-cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    prev: list[str] = []
+    out: dict[str, np.ndarray] = {}
+    for sc in ep["scenes"]:
+        text = sc.get("tts") or sc["text"].replace("*", "")
+        key = hashlib.sha1(json.dumps([text, sc["voice"], model, cfg.get("settings")], sort_keys=True).encode()).hexdigest()[:16]
+        mp3, rid_file = cache / f"{key}.mp3", cache / f"{key}.rid"
+        if not mp3.exists():
+            body = {"inputs": [{"text": text, "voice_id": sc["voice"]}], "model_id": model}
+            if cfg.get("settings"):
+                body["settings"] = cfg["settings"]
+            if prev:
+                body["previous_request_ids"] = prev[-3:]
+            req = urllib.request.Request(
+                "https://api.elevenlabs.io/v1/text-to-dialogue?output_format=mp3_44100_128",
+                data=json.dumps(body).encode(),
+                headers={"Content-Type": "application/json", "xi-api-key": "proxy-injected"},
+            )
+            for attempt in (1, 2):  # einmal wiederholen bei 422/5xx (am 28.11.2026 einmal vorübergehend 422 „unknown“)
+                try:
+                    with urllib.request.urlopen(req, timeout=600) as r:
+                        mp3.write_bytes(r.read())
+                        rid_file.write_text(r.headers.get("request-id", "") or "")
+                    break
+                except urllib.error.HTTPError as e:
+                    print(f"  ElevenLabs {sc['id']}: HTTP {e.code} {e.read()[:300]!r}")
+                    if attempt == 2 or e.code not in (422, 429, 500, 502, 503):
+                        raise
+            print(f"  ElevenLabs {sc['id']}: neu ({len(text)} Zeichen)")
+        rid = rid_file.read_text().strip() if rid_file.exists() else ""
+        if rid:
+            prev.append(rid)
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = Path(tmp) / "a.wav"
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(mp3), "-ar", str(SAMPLE_RATE), "-ac", "1", str(wav)], check=True)
+            out[sc["id"]] = sf.read(str(wav), dtype="float32")[0]
+    return out
+
+
 def tighten_pauses(y: np.ndarray, max_s: float = 0.30, keep_s: float = 0.25, thr_db: float = -40.0) -> np.ndarray:
     """Innere Stillen > max_s auf keep_s kürzen (10-ms-Raster, Schwelle −40 dB); Anfang/Ende bleiben.
     Gemessen an der vom Nutzer gelobten Probe (Finn, 09.11.2026): 39,4 → 37,8 s, längste Pause 0,48 s."""
@@ -529,6 +581,7 @@ def synth_track(ep: dict, voice: Voice | None, post: bool = True, log=print) -> 
     lead = np.zeros(int(SAMPLE_RATE * 0.15), np.float32)  # kurzer Vorlauf
 
     cb_audio: dict[tuple[str, int], np.ndarray] = {}
+    el_audio = elevenlabs_scenes(ep) if engine == "elevenlabs" else {}
     if engine == "chatterbox":
         cb_audio = chatterbox_scenes(ep, preset, resolve_voice(ep["voice"]).split("+")[0].split(":")[0])
 
@@ -549,7 +602,10 @@ def synth_track(ep: dict, voice: Voice | None, post: bool = True, log=print) -> 
             edge = NARRATOR["tail_keep_s"] + NARRATOR["head_keep_s"]
             p_gap = np.zeros(int(SAMPLE_RATE * max(0.0, (e["gap_ms"] + NARRATOR["piece_extra_ms"]) / 1000 - edge)), np.float32)
             s_gap = np.zeros(int(SAMPLE_RATE * max(ep.get("sceneGapMs", 0), NARRATOR["scene_gap_ms"]) / 1000), np.float32)
-        audio = np.concatenate([x for i, p in enumerate(pieces) for x in ((p_gap,) if i else ()) + (synth(i, p),)])
+        if engine == "elevenlabs":  # ganze Zeile aus Text to Dialogue; Szenen-Lücke = sceneGapMs (Sprecherwechsel)
+            audio = el_audio[sc["id"]]
+        else:
+            audio = np.concatenate([x for i, p in enumerate(pieces) for x in ((p_gap,) if i else ()) + (synth(i, p),)])
         if sc.get("pauseBeforeMs") and scenes:  # zusätzliche Stille vor der Szene (z. B. Musik-Stille vor der Wende), zählt zur Vorszene
             extra = np.zeros(int(SAMPLE_RATE * sc["pauseBeforeMs"] / 1000), np.float32)
             parts.append(extra)
