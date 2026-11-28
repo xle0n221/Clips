@@ -428,5 +428,22 @@
    ]
   }
  ],
- "note": "v1 (28.11.2026, Nutzer: 'Mach es als 3D-Cartoon', Paket docs/paket-trx-vs-raptor-r.md). Nutzer 28.11. (2): Story länger/detaillierter, Slang, max. 1:06–1:08 → Ziel 67 s inkl. End-Card 3 s; zwei Zusatzrunden b5/a6 nur mit Fakten aus der Paket-Notiz (neuer TRX 102.590 $ laut Edmunds, 702-PS-Generation endete MJ 2024); Montage 5 s vor b3 (pauseBeforeMs), Zeitlupe 4,5 s nach b5 (Szene 'slowmo' per scripts/trx_timeline.py). 'say' nur für die Aussprache, Untertitel zeigen Ziffern; Flüche in den Untertiteln als f—/sh— (captionStyle word-serif-white)."
+ "note": "v1 (28.11.2026, Nutzer: 'Mach es als 3D-Cartoon', Paket docs/paket-trx-vs-raptor-r.md). Nutzer 28.11. (2): Story länger/detaillierter, Slang, max. 1:06–1:08 → Ziel 67 s inkl. End-Card 3 s; zwei Zusatzrunden b5/a6 nur mit Fakten aus der Paket-Notiz (neuer TRX 102.590 $ laut Edmunds, 702-PS-Generation endete MJ 2024); Montage 5 s vor b3 (pauseBeforeMs), Zeitlupe 4,5 s nach b5 (Szene 'slowmo' per scripts/trx_timeline.py). 'say' nur für die Aussprache, Untertitel zeigen Ziffern; Flüche in den Untertiteln als f—/sh— (captionStyle word-serif-white).",
+ "elevenlabs": {
+  "status": "Hörprobe 28.11.2026 – NICHT freigegeben, Szenen nutzen noch Chatterbox",
+  "engine": "ElevenLabs Text to Dialogue",
+  "model_id": "eleven_v4",
+  "voices": {
+   "DRE": {
+    "voice_id": "R7fHKAHuSz39r9bDcuYu",
+    "source": "Voice Design (vom Nutzer in der ElevenLabs-App mit dem DRE-Prompt erzeugt)"
+   },
+   "TAY": {
+    "voice_id": "AwWYv2kUm0QA2uRZixFM",
+    "source": "Voice Design (erste Tay-Variante, Nutzer-Wahl)"
+   }
+  },
+  "settings": "Standard (keine settings übergeben), output_format mp3_44100_128",
+  "probe": "out/stimmen-dre-tay/hoerprobe-dre-tay.mp3 (38,2 s, −16,1 LUFS, Spitze −1,7 dBFS, earshot p_real 0,97, Whisper 78/84 Wörter)"
+ }
 }
