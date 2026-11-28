@@ -22,9 +22,9 @@ import music  # noqa: E402
 D = ROOT / "public" / "episodes" / "trx-raptor"
 SR = 48000
 CURSES = ("fuck", "shit")
-# Per Spektrum geortet (Vertonung 28.11.2026, Fassung 67,55 s), relativ zum Whisper-Wortstart in ms: stumm von … bis.
-# fuck: f-Reibelaut ab +80, Vokal ab +140 → stumm ab +170 („fu…“ hörbar). shit: sh +(−30…+60), Vokal ab +70 → stumm ab +90.
-MUTE_MS = {"fuck": (170, 280), "shit": (90, 205)}
+# Per Spektrum geortet (Vertonung 28.11.2026, natürliche Stimmen), relativ zum Whisper-Wortstart in ms: stumm von … bis.
+# fuck: f −100…−40, Vokal ab −20 → stumm ab +20 („fu…“ hörbar). shit: sh 0…+100, Vokal ab +120 → stumm ab +130 („shi…“).
+MUTE_MS = {"fuck": (20, 115), "shit": (130, 195)}
 
 # Schnitt-Anker wie in src/episode/scenes/trx.tsx (Wort, Anteil, n-tes Vorkommen) – für die Whooshes
 CUTS = {
