@@ -42,15 +42,22 @@ def main(jobs_path: Path) -> None:
     torch.set_num_threads(os.cpu_count() or 4)
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model = ChatterboxTTS.from_pretrained(device=device)
+    import copy
+
+    default_conds = copy.deepcopy(model.conds)  # eingebaute Chatterbox-Stimme (voice "default", 28.11.2026)
     jobs = json.loads(jobs_path.read_text())
     loaded = None  # Klangvorlage nur bei Stimmwechsel neu einlesen; generate() setzt exaggeration selbst neu
     for i, job in enumerate(jobs, 1):
         t = time.time()
         ref = REF_DIR / f"{job['voice']}.wav"
-        if not ref.exists():
+        if job["voice"] == "default":
+            if loaded != "default":
+                model.conds = copy.deepcopy(default_conds)
+                loaded = "default"
+        elif not ref.exists():
             raise SystemExit(f"Keine Klangvorlage {ref} – erlaubt: " + ", ".join(p.stem for p in REF_DIR.glob("*.wav")))
         ex = float(job.get("exaggeration", 0.6))
-        if loaded != job["voice"]:
+        if loaded != job["voice"] and job["voice"] != "default":
             model.prepare_conditionals(str(ref), exaggeration=ex)
             loaded = job["voice"]
         if "seed" in job:  # reproduzierbar (Satz-Modus mit `emotion`); sonst würfelt Chatterbox jede Aufnahme neu

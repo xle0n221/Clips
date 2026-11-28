@@ -380,7 +380,8 @@ def chatterbox_scenes(ep: dict, preset: dict | None, voice_id: str) -> dict[tupl
         pieces = [x.strip() for x in spoken.split(PAUSE_MARK) if x.strip()]
         e = emotion_of(sc)
         # Optional je Szene `voice` (28.11.2026, Dialog-Videos mit zwei Sprechern): eigene Klangvorlage; ohne = Episoden-Stimme
-        vid = resolve_voice(sc["voice"]).split("+")[0].split(":")[0] if sc.get("voice") else voice_id
+        # "default" = eingebaute Chatterbox-Stimme ohne Klangvorlage (tts_chatterbox.py)
+        vid = ("default" if sc["voice"] == "default" else resolve_voice(sc["voice"]).split("+")[0].split(":")[0]) if sc.get("voice") else voice_id
         for i, p in enumerate(pieces):
             if e:
                 sents = []
