@@ -19,7 +19,7 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parent.parent
 D = ROOT / "public" / "episodes" / "trx-raptor"
 ORIG = ROOT / "out" / "trx-raptor-orig"
-INTRO_S = 1.0
+INTRO_S = 0.8
 MONTAGE_GAP_S = 0.35
 MONTAGE_S = 3.5
 SLOWMO_S = 3.0
