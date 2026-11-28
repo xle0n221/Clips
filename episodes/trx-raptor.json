@@ -54,8 +54,8 @@
   "why": "Nutzer-Vorgabe 28.11.2026: dunkler Drill, 145 BPM Half-Time, gleitende 808, Hi-Hat-Rolls, Moll-Glocke; eigenes Preset scripts/music.py 'drill', 808-Drops bei 0 / Montage / Zeitlupe, unter dem Dialog leise, in der Montage voll."
  },
  "narratorMood": {
-  "mood": "zwei Sprecher: A tief, langsam, gelangweilt mit langen Pausen (Chicago-Drawl nur angedeutet); B schnell, rau, Singsang (Südflorida nur angedeutet)",
-  "why": "Nutzer-Vorgabe 28.11.2026 (Paket Abschnitt 0.3). A = am_onyx (tiefste Klangvorlage), cfg niedrig + atempo < 1; B = am_puck, exaggeration hoch + atempo > 1."
+  "mood": "A: tief, genuschelt, langsam, gelangweilt, lange Pausen (Chicago-Drill-Stil); B: rau, leicht nasal, schnell, Singsang (Südflorida-Stil). Stil-Archetypen, keine Nachbildung echter Stimmen.",
+  "why": "Nutzer 28.11.2026: Stimmen im Stil der Szene. Kein Klonen realer Personen. A = am_onyx, Tonhöhe −1,5 HT, Höhen gedämpft; B = am_puck, +0,7 HT, Nasal-Anhebung 1,4 kHz, leichte Sättigung (scripts/trx_timeline.py)."
  },
  "style": {
   "look": "3d",
@@ -72,13 +72,13 @@
    "id": "a1",
    "voice": "am_onyx",
    "emotion": {
-    "exag": 0.38,
-    "cfg": 0.3,
-    "temp": 0.75,
-    "speed": 0.94,
-    "gap_ms": 520,
-    "comma_ms": 260,
-    "end_db": 2.5,
+    "exag": 0.32,
+    "cfg": 0.25,
+    "temp": 0.7,
+    "speed": 0.9,
+    "gap_ms": 600,
+    "comma_ms": 300,
+    "end_db": 3.0,
     "gain_db": 0
    },
    "text": "Yo lil bro, Raptor R got 720 horsepower, on everything. TRX only 702, fuck outta here.",
@@ -105,19 +105,20 @@
      "beat": "fuck",
      "word": "fuck"
     }
-   ]
+   ],
+   "voiceFx": "a"
   },
   {
    "id": "b1",
    "voice": "am_puck",
    "emotion": {
-    "exag": 0.72,
-    "cfg": 0.5,
-    "temp": 0.85,
-    "speed": 1.1,
-    "gap_ms": 300,
-    "comma_ms": 120,
-    "end_db": 1.0,
+    "exag": 0.8,
+    "cfg": 0.55,
+    "temp": 0.9,
+    "speed": 1.12,
+    "gap_ms": 280,
+    "comma_ms": 110,
+    "end_db": 0.8,
     "gain_db": 1.0
    },
    "text": "Big dawg, you tripping, yeah yeah. TRX got more torque, that shit hits harder off the line, you dig.",
@@ -135,19 +136,20 @@
      "beat": "shit",
      "word": "shit"
     }
-   ]
+   ],
+   "voiceFx": "b"
   },
   {
    "id": "a2",
    "voice": "am_onyx",
    "emotion": {
-    "exag": 0.38,
-    "cfg": 0.3,
-    "temp": 0.75,
-    "speed": 0.94,
-    "gap_ms": 520,
-    "comma_ms": 260,
-    "end_db": 2.5,
+    "exag": 0.32,
+    "cfg": 0.25,
+    "temp": 0.7,
+    "speed": 0.9,
+    "gap_ms": 600,
+    "comma_ms": 300,
+    "end_db": 3.0,
     "gain_db": 0
    },
    "text": "Mad weak talk, folks. Raptor R tows 8,700 pounds, your TRX only 8,100. That's a L.",
@@ -174,19 +176,20 @@
      "beat": "that",
      "word": "That's"
     }
-   ]
+   ],
+   "voiceFx": "a"
   },
   {
    "id": "b2",
    "voice": "am_puck",
    "emotion": {
-    "exag": 0.72,
-    "cfg": 0.5,
-    "temp": 0.85,
-    "speed": 1.1,
-    "gap_ms": 300,
-    "comma_ms": 120,
-    "end_db": 1.0,
+    "exag": 0.8,
+    "cfg": 0.55,
+    "temp": 0.9,
+    "speed": 1.12,
+    "gap_ms": 280,
+    "comma_ms": 110,
+    "end_db": 0.8,
     "gain_db": 1.0
    },
    "text": "Edmunds ran my TRX 0 to 60 in 4.2, on my mama. Where your time at, clown?",
@@ -204,19 +207,20 @@
      "beat": "where",
      "word": "Where"
     }
-   ]
+   ],
+   "voiceFx": "b"
   },
   {
    "id": "a3",
    "voice": "am_onyx",
    "emotion": {
-    "exag": 0.38,
-    "cfg": 0.3,
-    "temp": 0.75,
-    "speed": 0.94,
-    "gap_ms": 520,
-    "comma_ms": 260,
-    "end_db": 2.5,
+    "exag": 0.32,
+    "cfg": 0.25,
+    "temp": 0.7,
+    "speed": 0.9,
+    "gap_ms": 600,
+    "comma_ms": 300,
+    "end_db": 3.0,
     "gain_db": 0
    },
    "text": "Ford ain't even posted one. But Raptor R like 400 pounds lighter, that's why it floats in the dunes, bang.",
@@ -238,20 +242,21 @@
      "beat": "bang",
      "word": "bang"
     }
-   ]
+   ],
+   "voiceFx": "a"
   },
   {
    "id": "b3",
    "voice": "am_puck",
    "pauseBeforeMs": 5000,
    "emotion": {
-    "exag": 0.72,
-    "cfg": 0.5,
-    "temp": 0.85,
-    "speed": 1.1,
-    "gap_ms": 300,
-    "comma_ms": 120,
-    "end_db": 1.0,
+    "exag": 0.8,
+    "cfg": 0.55,
+    "temp": 0.9,
+    "speed": 1.12,
+    "gap_ms": 280,
+    "comma_ms": 110,
+    "end_db": 0.8,
     "gain_db": 1.0
    },
    "text": "Payload 1,400 versus my 1,310, so what, slime? Nobody buying these to haul gravel.",
@@ -265,19 +270,20 @@
      "beat": "nobody",
      "word": "Nobody"
     }
-   ]
+   ],
+   "voiceFx": "b"
   },
   {
    "id": "a4",
    "voice": "am_onyx",
    "emotion": {
-    "exag": 0.38,
-    "cfg": 0.3,
-    "temp": 0.75,
-    "speed": 0.94,
-    "gap_ms": 520,
-    "comma_ms": 260,
-    "end_db": 2.5,
+    "exag": 0.32,
+    "cfg": 0.25,
+    "temp": 0.7,
+    "speed": 0.9,
+    "gap_ms": 600,
+    "comma_ms": 300,
+    "end_db": 3.0,
     "gain_db": 0
    },
    "text": "Raptor R rolling 37-inch tires, we turnt, lil bro.",
@@ -291,19 +297,20 @@
      "beat": "we",
      "word": "we"
     }
-   ]
+   ],
+   "voiceFx": "a"
   },
   {
    "id": "b4",
    "voice": "am_puck",
    "emotion": {
-    "exag": 0.72,
-    "cfg": 0.5,
-    "temp": 0.85,
-    "speed": 1.1,
-    "gap_ms": 300,
-    "comma_ms": 120,
-    "end_db": 1.0,
+    "exag": 0.8,
+    "cfg": 0.55,
+    "temp": 0.9,
+    "speed": 1.12,
+    "gap_ms": 280,
+    "comma_ms": 110,
+    "end_db": 0.8,
     "gain_db": 1.0
    },
    "text": "TRX bed one inch longer, bum ass. Take that, yeah yeah.",
@@ -312,19 +319,20 @@
      "beat": "take",
      "word": "Take"
     }
-   ]
+   ],
+   "voiceFx": "b"
   },
   {
    "id": "a5",
    "voice": "am_onyx",
    "emotion": {
-    "exag": 0.38,
-    "cfg": 0.3,
-    "temp": 0.75,
-    "speed": 0.94,
-    "gap_ms": 520,
-    "comma_ms": 260,
-    "end_db": 2.5,
+    "exag": 0.32,
+    "cfg": 0.25,
+    "temp": 0.7,
+    "speed": 0.9,
+    "gap_ms": 600,
+    "comma_ms": 300,
+    "end_db": 3.0,
     "gain_db": 0
    },
    "text": "You paying about 96 grand, I'm paying 112. I'm paying for the 720, ion even care.",
@@ -348,19 +356,20 @@
      "beat": "im",
      "word": "I'm"
     }
-   ]
+   ],
+   "voiceFx": "a"
   },
   {
    "id": "b5",
    "voice": "am_puck",
    "emotion": {
-    "exag": 0.72,
-    "cfg": 0.5,
-    "temp": 0.85,
-    "speed": 1.1,
-    "gap_ms": 300,
-    "comma_ms": 120,
-    "end_db": 1.0,
+    "exag": 0.8,
+    "cfg": 0.55,
+    "temp": 0.9,
+    "speed": 1.12,
+    "gap_ms": 280,
+    "comma_ms": 110,
+    "end_db": 0.8,
     "gain_db": 1.0
    },
    "text": "Bro, they dropped a new TRX already, Edmunds got it at 102,590, I'm cooked but I'm copping.",
@@ -374,19 +383,20 @@
      "beat": "cooked",
      "word": "cooked"
     }
-   ]
+   ],
+   "voiceFx": "b"
   },
   {
    "id": "a6",
    "voice": "am_onyx",
    "emotion": {
-    "exag": 0.38,
-    "cfg": 0.3,
-    "temp": 0.75,
-    "speed": 0.94,
-    "gap_ms": 520,
-    "comma_ms": 260,
-    "end_db": 2.5,
+    "exag": 0.32,
+    "cfg": 0.25,
+    "temp": 0.7,
+    "speed": 0.9,
+    "gap_ms": 600,
+    "comma_ms": 300,
+    "end_db": 3.0,
     "gain_db": 0
    },
    "text": "And your 702 one? Done since '24. That's a museum piece, lil bro, frame it.",
@@ -404,19 +414,20 @@
      "beat": "frame",
      "word": "frame"
     }
-   ]
+   ],
+   "voiceFx": "a"
   },
   {
    "id": "b6",
    "voice": "am_puck",
    "emotion": {
-    "exag": 0.72,
-    "cfg": 0.5,
-    "temp": 0.85,
-    "speed": 1.1,
-    "gap_ms": 300,
-    "comma_ms": 120,
-    "end_db": 1.0,
+    "exag": 0.8,
+    "cfg": 0.55,
+    "temp": 0.9,
+    "speed": 1.12,
+    "gap_ms": 280,
+    "comma_ms": 110,
+    "end_db": 0.8,
     "gain_db": 1.0
    },
    "text": "Say less, big dawg, we settling this on the dirt. Comment who wins.",
@@ -425,7 +436,8 @@
      "beat": "comment",
      "word": "Comment"
     }
-   ]
+   ],
+   "voiceFx": "b"
   }
  ],
  "note": "v1 (28.11.2026, Nutzer: 'Mach es als 3D-Cartoon', Paket docs/paket-trx-vs-raptor-r.md). Nutzer 28.11. (2): Story länger/detaillierter, Slang, max. 1:06–1:08 → Ziel 67 s inkl. End-Card 3 s; zwei Zusatzrunden b5/a6 nur mit Fakten aus der Paket-Notiz (neuer TRX 102.590 $ laut Edmunds, 702-PS-Generation endete MJ 2024); Montage 5 s vor b3 (pauseBeforeMs), Zeitlupe 4,5 s nach b5 (Szene 'slowmo' per scripts/trx_timeline.py). 'say' nur für die Aussprache, Untertitel zeigen Ziffern; Flüche in den Untertiteln als f—/sh— (captionStyle word-serif-white)."

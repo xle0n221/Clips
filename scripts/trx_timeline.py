@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import json
 import shutil
+import subprocess
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -21,6 +23,30 @@ INTRO_S = 1.0
 MONTAGE_GAP_S = 0.35
 MONTAGE_S = 5.0
 SLOWMO_S = 4.5
+# Klangfarbe je Sprecher (Drehbuch-Szenenfeld `voiceFx`): Stil-Archetypen, keine Nachbildung echter Stimmen.
+# A: −1,5 Halbtöne, Höhen gedämpft, etwas Brust (tief, genuschelt). B: +0,7 Halbtöne, Nasal-Anhebung, leichte Sättigung (rau).
+VOICE_FX = {
+    "a": lambda sr: f"asetrate={sr * 0.917:.0f},aresample={sr},atempo=1.0905,lowpass=f=5200,equalizer=f=180:t=q:w=1:g=2.5",
+    "b": lambda sr: f"asetrate={sr * 1.041:.0f},aresample={sr},atempo=0.9606,highpass=f=140,equalizer=f=1400:t=q:w=1.2:g=4,volume=2.2,asoftclip=type=tanh,volume=0.5",
+}
+
+
+def voice_fx(y: np.ndarray, sr: int, scenes: list[dict], ep: dict) -> np.ndarray:
+    kind = {s["id"]: s.get("voiceFx") for s in ep["scenes"]}
+    out = y.copy()
+    with tempfile.TemporaryDirectory() as tmp:
+        for s in scenes:
+            k = kind.get(s["id"])
+            if k not in VOICE_FX:
+                continue
+            i0, i1 = int(sr * s["startMs"] / 1000), min(len(y), int(sr * s["endMs"] / 1000))
+            a, b = Path(tmp) / "a.wav", Path(tmp) / "b.wav"
+            sf.write(a, y[i0:i1], sr)
+            subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(a), "-af", VOICE_FX[k](sr), str(b)], check=True)
+            z = sf.read(b, dtype="float32")[0]
+            z = np.concatenate([z, np.zeros(max(0, i1 - i0 - len(z)), np.float32)])[: i1 - i0]
+            out[i0:i1] = z
+    return out
 
 
 def main() -> None:
@@ -31,6 +57,8 @@ def main() -> None:
     tl = json.loads((ORIG / "timeline.json").read_text())
     caps = json.loads((ORIG / "captions.json").read_text())
     y, sr = sf.read(ORIG / "voice.wav", dtype="float32")
+    ep = json.loads((ROOT / "episodes" / "trx-raptor.json").read_text())
+    y = voice_fx(y, sr, tl["scenes"], ep)
     first = tl["scenes"][0]["startMs"]
     shift = round(INTRO_S * 1000 - first)
     y = np.concatenate([np.zeros(int(sr * shift / 1000), np.float32), y])
