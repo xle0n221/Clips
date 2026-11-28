@@ -238,3 +238,16 @@ Lessons:
 6. Liegende Person (`Lying`, rotate ±90 um die Füße): Kopf zur Bildmitte/zum Requisit drehen, sonst verdeckt der schiebende Arm das Gesicht.
 7. earshot „lautester Moment nur 0,6 LU über dem Mittel“ trotz Basstreffer −8 dB → Basstreffer −1, Twist −2, Haupt-Poofs +6 dB; nur Ton neu (`--codec=wav` + Mux) → 23/23. Für künftige Videos gleich mit diesen Pegeln starten.
 8. Kontaktabzug braucht `CHROME_PATH=/opt/pw-browsers/chromium_headless_shell` (Standardpfad brach mit „Target closed“ ab); Render mit `--browser-executable` auf denselben Pfad, 65 s ≈ 7 Min.
+
+## PREVIOUS VIDEO (fertig 28.11.2026, angefügt)
+Title: TRX vs Raptor R (trx-raptor, 3D-Cartoon-Dialog, zwei Sprecher)
+Length / cuts: 67,4 s inkl. End-Card 2,5 s; 8 Dialog-Szenen + Kalt-Start + Montage (3,5 s, 8 Schnitte) + Zeitlupe (3 s); Schnitt ~1,5–2 s
+Audit: Hook 8 · Vielfalt 9 · Schauspiel 8 · Lesbarkeit 9 · Konzept 9 · Humor 8 · Farbe 9 · Stimme 9 · Länge 9 (docs/audit-trx-vs-raptor-r.md)
+Lessons:
+1. **Roboter-Stimmen** (Nutzer: „wie ein Roboter“): Ursache war doppeltes Strecken (atempo + asetrate), Sättigung, gekappte Pausen und synthetische Klangvorlagen. Nie Tempo/Tonhöhe nachträglich ändern; Natürlichkeit vorher mit `earshot realness` messen.
+2. **ElevenLabs** (Nutzer-Stimmen per Voice Design in der App, API-Voice-Design braucht bezahlten Tarif → 403): Engine `elevenlabs` in make_episode (Text to Dialogue je Szene, previous_request_ids, Cache out/el-cache, Ränder gekürzt). Hörprobe p_real 0,97–0,98 statt 0,70–0,92 bei Chatterbox.
+3. Natürliche Stimmen sind langsamer (DRE mit Lachern nur ~2,4 W/s): Länge vor der Vertonung aus Wortzahl schätzen (≈ 2,2–2,5 W/s inkl. Pausen) und Skript kürzen statt beschleunigen.
+4. Ein Beschreibungstext im Feld `settings` wurde an die API geschickt (422) – Notizen nie in API-Feldnamen.
+5. 3D: Gegenlicht-Sets brauchen Fülllicht von vorn (sonst Silhouetten); Stat-Karten oben (top 330), nicht über Gesichtern; Sprung-Düne verdeckt Figuren in Nachbar-Einstellungen → Set-Parameter.
+6. finalize.sh ergab nach AAC +0,8 dBFS → danach EQ −3,5 dB @ 6 kHz + 4×-überabgetasteter alimiter (−14,5 LUFS / −3,5 dBFS).
+7. Render 67 s 3D mit --concurrency=4: 33 Min.
