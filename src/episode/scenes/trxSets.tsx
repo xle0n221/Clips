@@ -539,6 +539,110 @@ const Dread: React.FC<{ readonly p: V3; readonly len: number; readonly rot: V3; 
   </group>
 );
 
+/** Funkeln (additive Sternchen, flackern je Frame) – für Iced-out-Schmuck. */
+const Twinkle: React.FC<{ readonly frame: number; readonly pts: readonly V3[]; readonly size?: number; readonly seed?: number }> = ({ frame, pts, size = 0.09, seed = 1 }) => (
+  <>
+    {pts.map((pt, i) => {
+      const k = Math.max(0, Math.sin(frame * 0.45 + i * 2.3 + seed * 1.7));
+      const on = Math.pow(k, 6);
+      if (on < 0.05) return null;
+      return (
+        <group key={i} position={pt}>
+          {[0, Math.PI / 2].map((r) => (
+            <mesh key={r} rotation={[0, 0, r + Math.PI / 4]}>
+              <planeGeometry args={[size * 2.2 * on, size * 0.18]} />
+              <meshBasicMaterial color="#FFFFFF" transparent opacity={0.95 * on} blending={AdditiveBlending} depthWrite={false} toneMapped={false} />
+            </mesh>
+          ))}
+        </group>
+      );
+    })}
+  </>
+);
+
+const ICE = <meshStandardMaterial color="#F4FAFF" emissive="#BFE6FF" emissiveIntensity={1.1} metalness={0.6} roughness={0.08} toneMapped={false} />;
+
+/** Iced-out-Kette (Glieder als Steine im Bogen) mit großem Anhänger; `metal` = Fassung, `stone` = Mittelstein. */
+const IcedChain: React.FC<{ readonly frame: number; readonly y: number; readonly w: number; readonly drop: number; readonly z: number; readonly metal: string; readonly stone: string; readonly n?: number; readonly swing?: number; readonly seed?: number; readonly big?: number }> = ({
+  frame,
+  y,
+  w,
+  drop,
+  z,
+  metal,
+  stone,
+  n = 17,
+  swing = 0,
+  seed = 1,
+  big = 1,
+}) => {
+  const pts: V3[] = [];
+  for (let k = 0; k < n; k++) {
+    const u = k / (n - 1);
+    const a = Math.PI * (1 + u);
+    pts.push([Math.cos(a) * w + swing * Math.sin(u * Math.PI), y + Math.sin(a) * drop, z + Math.sin(u * Math.PI) * 0.06]);
+  }
+  const pend: V3 = [swing, y - drop - 0.2 * big, z + 0.09];
+  return (
+    <group>
+      {pts.map((pt, k) => (
+        <group key={k} position={pt}>
+          <mesh>
+            <sphereGeometry args={[0.045, 8, 6]} />
+            <meshStandardMaterial color={metal} metalness={0.95} roughness={0.15} />
+          </mesh>
+          <mesh position={[0, 0, 0.035]}>
+            <octahedronGeometry args={[0.03]} />
+            {ICE}
+          </mesh>
+        </group>
+      ))}
+      {/* Anhänger: Medaillon mit Steinkranz und farbigem Mittelstein */}
+      <group position={pend} scale={big} visible={big > 0}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[0.2, 0.2, 0.05, 28]} />
+          <meshStandardMaterial color={metal} metalness={0.95} roughness={0.15} />
+        </mesh>
+        {Array.from({ length: 14 }, (_, k) => {
+          const a = (k / 14) * Math.PI * 2;
+          return (
+            <mesh key={k} position={[Math.cos(a) * 0.16, Math.sin(a) * 0.16, 0.035]}>
+              <octahedronGeometry args={[0.03]} />
+              {ICE}
+            </mesh>
+          );
+        })}
+        <mesh position={[0, 0, 0.04]}>
+          <octahedronGeometry args={[0.1]} />
+          <meshStandardMaterial color={stone} emissive={stone} emissiveIntensity={0.6} metalness={0.4} roughness={0.05} toneMapped={false} />
+        </mesh>
+      </group>
+      <Twinkle frame={frame} seed={seed} pts={big > 0 ? [pts[3], pts[8], pts[13 % n], [pend[0] + 0.12, pend[1] + 0.08, pend[2] + 0.06], [pend[0] - 0.1, pend[1] - 0.06, pend[2] + 0.06]] : [pts[5], pts[10]]} />
+    </group>
+  );
+};
+
+/** Grillz: Zahnreihe aus Metall mit Steinen (sichtbar bei offenem Mund/Grinsen). */
+const Grillz: React.FC<{ readonly metal: string; readonly w: number; readonly y?: number; readonly frame: number }> = ({ metal, w, y = 0, frame }) => (
+  <group position={[0, y, 0.004]}>
+    {Array.from({ length: 6 }, (_, k) => (
+      <group key={k} position={[(k - 2.5) * (w / 6), 0, 0]}>
+        <mesh>
+          <planeGeometry args={[w / 6 - 0.006, 0.05]} />
+          <meshStandardMaterial color={metal} emissive={metal} emissiveIntensity={0.35} metalness={0.95} roughness={0.15} />
+        </mesh>
+        {k % 2 === 0 ? (
+          <mesh position={[0, 0, 0.002]}>
+            <circleGeometry args={[0.009, 6]} />
+            <meshBasicMaterial color="#FFFFFF" toneMapped={false} />
+          </mesh>
+        ) : null}
+      </group>
+    ))}
+    <Twinkle frame={frame} seed={7} size={0.05} pts={[[w * 0.3, 0.02, 0.01]]} />
+  </group>
+);
+
 export const Dude: React.FC<DudeProps> = (p) => {
   const {
     who,
@@ -638,13 +742,8 @@ export const Dude: React.FC<DudeProps> = (p) => {
             <circleGeometry args={[0.085, 20]} />
             <meshBasicMaterial color="#2A1416" />
           </mesh>
-          {!A ? (
-            // Gold-Grill (B)
-            <mesh position={[0, 0.03, 0.002]}>
-              <planeGeometry args={[0.16, 0.045]} />
-              <meshStandardMaterial color={T.gold} emissive="#8A6512" emissiveIntensity={0.6} metalness={0.9} roughness={0.2} />
-            </mesh>
-          ) : null}
+          {/* Grillz: A Weißgold mit Steinen, B Gold */}
+          <Grillz metal={A ? "#E3E8EE" : T.gold} w={0.17} y={0.028} frame={frame} />
         </group>
       ) : mouth === "flat" ? (
         <mesh position={[0, -0.23, z]}>
@@ -652,22 +751,22 @@ export const Dude: React.FC<DudeProps> = (p) => {
           <meshBasicMaterial color="#2A1416" />
         </mesh>
       ) : mouth === "smirk" ? (
-        <mesh position={[0.03, -0.21, z]} rotation={[0, 0, Math.PI + 0.25]}>
-          <torusGeometry args={[0.09, 0.02, 8, 16, Math.PI * 0.7]} />
-          <meshBasicMaterial color="#2A1416" />
-        </mesh>
+        <group>
+          <mesh position={[0.03, -0.21, z]} rotation={[0, 0, Math.PI + 0.25]}>
+            <torusGeometry args={[0.09, 0.02, 8, 16, Math.PI * 0.7]} />
+            <meshBasicMaterial color="#2A1416" />
+          </mesh>
+          <group position={[0.06, -0.255, z]} rotation={[0, 0, 0.2]}>
+            <Grillz metal={A ? "#E3E8EE" : T.gold} w={0.1} frame={frame} />
+          </group>
+        </group>
       ) : (
         <group position={[0, -0.2, z]}>
           <mesh rotation={[0, 0, Math.PI]} scale={[mouth === "grin" ? 1.4 : 1, 1, 1]}>
             <circleGeometry args={[0.11, 20, 0, Math.PI]} />
             <meshBasicMaterial color="#2A1416" />
           </mesh>
-          {!A ? (
-            <mesh position={[0, -0.025, 0.002]}>
-              <planeGeometry args={[0.26, 0.05]} />
-              <meshStandardMaterial color={T.gold} emissive="#8A6512" emissiveIntensity={0.7} metalness={0.9} roughness={0.2} />
-            </mesh>
-          ) : null}
+          <Grillz metal={A ? "#E3E8EE" : T.gold} w={0.26} y={-0.028} frame={frame} />
         </group>
       )}
       {A ? (
@@ -701,11 +800,12 @@ export const Dude: React.FC<DudeProps> = (p) => {
           <RoundedBox args={[1.24, 0.22, 1.0]} radius={0.1} position={[0, 0.45, -0.02]}>
             <Plastic color={T.dreadB} rough={0.85} />
           </RoundedBox>
-          {Array.from({ length: 16 }, (_, i) => {
-            const r = seeded(i + 40);
-            const x = (r() - 0.5) * 1.1;
-            const zz = (r() - 0.5) * 0.9;
-            return <Dread key={i} p={[x, 0.75, zz]} len={0.2 + r() * 0.12} rot={[Math.PI + zz * 0.6, 0, x * 0.6]} color={T.dreadB} r={0.07} />;
+          {Array.from({ length: 20 }, (_, i) => {
+            // kurze Twists gleichmäßig auf der Kopfoberseite (5 × 4 Raster), leicht nach außen geneigt
+            const x = ((i % 5) - 2) * 0.24;
+            const zz = (Math.floor(i / 5) - 1.5) * 0.24;
+            const len = 0.16 + ((i * 7) % 5) * 0.025;
+            return <Dread key={i} p={[x, 0.56, zz]} len={len} rot={[Math.PI - zz * 0.7, 0, -x * 0.7]} color={T.dreadB} r={0.075} />;
           })}
           {/* Diamant-Ohrstecker */}
           {[-1, 1].map((s) => (
@@ -731,6 +831,19 @@ export const Dude: React.FC<DudeProps> = (p) => {
           <sphereGeometry args={[0.17, 14, 10]} />
           <Plastic color={skin} rough={0.55} />
         </mesh>
+        {i === 1 ? (
+          <group position={[0, -0.38, 0]}>
+            <mesh rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[A ? 0.2 : 0.16, 0.045, 8, 20]} />
+              <meshStandardMaterial color={A ? "#E3E8EE" : T.gold} metalness={0.95} roughness={0.12} />
+            </mesh>
+            <mesh position={[0, 0, A ? 0.22 : 0.18]}>
+              <boxGeometry args={[0.14, 0.14, 0.04]} />
+              {ICE}
+            </mesh>
+            <Twinkle frame={frame} seed={9} size={0.07} pts={[[0.05, 0.05, A ? 0.25 : 0.21]]} />
+          </group>
+        ) : null}
       </group>
     </group>
   );
@@ -777,17 +890,9 @@ export const Dude: React.FC<DudeProps> = (p) => {
               <planeGeometry args={[0.03, 1.0]} />
               <meshBasicMaterial color="#3A3D44" />
             </mesh>
-            {/* Silberketten (gestaffelt) */}
-            {[0, 1].map((k) => (
-              <mesh key={k} position={[0, 1.72 - k * 0.16, 0.34 + k * 0.02]} rotation={[0.2, 0, 0]}>
-                <torusGeometry args={[0.32 + k * 0.06, 0.028, 8, 28, Math.PI]} />
-                <meshStandardMaterial color={T.silver} metalness={0.95} roughness={0.15} />
-              </mesh>
-            )).map((m, k) => (
-              <group key={k} rotation={[0, 0, Math.PI]} position={[0, 3.44 - 2 * (1.72 - k * 0.16), 0]}>
-                {m}
-              </group>
-            ))}
+            {/* Iced-out: kurze Tennis-Kette + lange Kette mit orangem Mittelstein */}
+            <IcedChain frame={frame} y={1.95} w={0.34} drop={0.3} z={0.4} metal="#E3E8EE" stone="#FF7417" n={15} seed={2} big={0} />
+            <IcedChain frame={frame} y={1.95} w={0.4} drop={0.6} z={0.42} metal="#E3E8EE" stone="#FF7417" n={19} seed={3} big={1.15} swing={Math.sin(frame * 0.07) * 0.02} />
           </>
         ) : (
           <>
@@ -804,27 +909,9 @@ export const Dude: React.FC<DudeProps> = (p) => {
               <circleGeometry args={[0.24, 20, Math.PI, Math.PI]} />
               <Plastic color={skin} rough={0.55} />
             </mesh>
-            {/* goldene Perlenkette mit kleinem Kreuz (Rosenkranz-Stil) */}
-            {Array.from({ length: 13 }, (_, k) => {
-              const a = Math.PI * 1.08 + (k / 12) * Math.PI * 0.84;
-              const swing = Math.sin(frame * 0.2) * 0.04 * (1 + Math.abs(sway));
-              return (
-                <mesh key={k} position={[Math.cos(a) * 0.36 + swing, 1.92 + Math.sin(a) * 0.42, 0.38]}>
-                  <sphereGeometry args={[0.035, 8, 6]} />
-                  <meshStandardMaterial color={T.gold} metalness={0.9} roughness={0.2} />
-                </mesh>
-              );
-            })}
-            <group position={[Math.sin(frame * 0.2) * 0.04 * (1 + Math.abs(sway)), 1.42, 0.4]}>
-              <mesh>
-                <boxGeometry args={[0.05, 0.2, 0.03]} />
-                <meshStandardMaterial color={T.gold} metalness={0.9} roughness={0.2} />
-              </mesh>
-              <mesh position={[0, 0.04, 0]}>
-                <boxGeometry args={[0.13, 0.05, 0.03]} />
-                <meshStandardMaterial color={T.gold} metalness={0.9} roughness={0.2} />
-              </mesh>
-            </group>
+            {/* Iced-out: dicke Gold-Kette mit Steinen + großes Medaillon mit schwarzem Mittelstein, schwingt beim Hüpfen */}
+            <IcedChain frame={frame} y={1.98} w={0.36} drop={0.36} z={0.39} metal={T.gold} stone="#1B1B1F" n={15} seed={4} big={0} swing={Math.sin(frame * 0.2) * 0.03 * (1 + Math.abs(sway))} />
+            <IcedChain frame={frame} y={1.98} w={0.42} drop={0.62} z={0.41} metal={T.gold} stone="#1B1B1F" n={19} seed={5} big={1.3} swing={Math.sin(frame * 0.2 + 0.5) * 0.05 * (1 + Math.abs(sway))} />
           </>
         )}
         {/* Gürtel/Jeansbund */}
