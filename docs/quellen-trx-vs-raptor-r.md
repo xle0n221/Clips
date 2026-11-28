@@ -21,3 +21,7 @@
 | 702-PS-TRX endete mit Modelljahr 2024 (Zusatzrunde a6, Schild „ENDED 2024“) | laut Notiz | Notiz (Händler-Blog s. o.) |
 
 Hinweis für Kommentare: Die Zahlen sind Sprüche der Figuren im Roast-Format. Die nicht geprüften Zeilen sollten in Caption oder Kommentaren nicht als Fakten wiederholt werden.
+
+## Stand nach Kürzung (Nutzer 28.11.2026, „Weg 2“, Ziel ≤ 68 s)
+Im fertigen Video **nicht mehr enthalten**: „TRX bed one inch longer“ (b4, unbestätigt), „37-inch tires“ (a4, nicht geprüft), neuer TRX 102.590 $ (b5) und „702 one done since '24“ (a6).
+Im Video bleiben: 720 HP, 702 HP, 650 LB-FT (Einblendung beim Wort „torque“, ohne Vergleichswert), 8.700 vs 8.100 LBS, Edmunds 0–60 in 4,2 s, ~400 lbs leichter, Nutzlast 1.400 vs 1.310 (Raptor-Wert nicht geprüft; Edmunds nennt für den TRX 1.360), 96 grand (Händlerpreis), 112 (nicht geprüft).
