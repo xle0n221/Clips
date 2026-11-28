@@ -4,7 +4,7 @@ das nach dem stummen Render untergemischt wird (ffmpeg -map).
 
 Aufruf: .venv/bin/python scripts/trx_mix.py
 Flüche: Piep erst NACH dem Anlaut (CLAUDE.md 22.11.2026). Anlaut wird je Wort aus dem Pegel geortet (Whisper-Start
-liegt je Aufnahme verschieden daneben, lessons-log), dann ab Anlaut + KEEP_MS stumm + 1-kHz-Piep bis Wortende.
+liegt je Aufnahme verschieden daneben, lessons-log), Stumm-Fenster je Fluch per Spektrum geortet (MUTE_MS), dort 1-kHz-Piep.
 """
 from __future__ import annotations
 
@@ -21,8 +21,10 @@ import music  # noqa: E402
 
 D = ROOT / "public" / "episodes" / "trx-raptor"
 SR = 48000
-KEEP_MS = 115  # hörbarer Anlaut „f“/„sh“
 CURSES = ("fuck", "shit")
+# Per Spektrum geortet (Vertonung 28.11.2026, Fassung 67,55 s), relativ zum Whisper-Wortstart in ms: stumm von … bis.
+# fuck: f-Reibelaut ab +80, Vokal ab +140 → stumm ab +170 („fu…“ hörbar). shit: sh +(−30…+60), Vokal ab +70 → stumm ab +90.
+MUTE_MS = {"fuck": (170, 280), "shit": (90, 205)}
 
 # Schnitt-Anker wie in src/episode/scenes/trx.tsx (Wort, Anteil, n-tes Vorkommen) – für die Whooshes
 CUTS = {
@@ -115,16 +117,12 @@ def main() -> None:
 
     # --- Teil-Piep ---
     bleep = np.zeros(n)
-    hop = SR // 200
     for c in caps:
         if not norm(c["text"]).startswith(CURSES):
             continue
-        a, b = c["startMs"] / 1000, c["endMs"] / 1000
-        seg = v[int((a - 0.15) * SR):int((b + 0.05) * SR)]
-        lv = 20 * np.log10(np.sqrt(np.convolve(seg ** 2, np.ones(hop) / hop, "same")) + 1e-9)
-        thr = lv.max() - 24
-        onset = a - 0.15 + int(np.argmax(lv > thr)) / SR
-        m0, m1 = onset + KEEP_MS / 1000, b + 0.02
+        a = c["startMs"] / 1000
+        lo, hi = MUTE_MS[next(k for k in CURSES if norm(c["text"]).startswith(k))]
+        m0, m1 = a + lo / 1000, a + hi / 1000
         i0, i1 = int(m0 * SR), int(m1 * SR)
         ramp = int(0.008 * SR)
         g = np.ones(n)
@@ -135,7 +133,7 @@ def main() -> None:
         tt = np.arange(i1 - i0) / SR
         tone = np.sin(2 * np.pi * 1000 * tt) * np.minimum(1, tt / 0.006) * np.minimum(1, (tt[-1] - tt) / 0.01)
         bleep[i0:i1] += tone * 10 ** (-17 / 20)
-        print(f"Piep {c['text']!r}: Whisper-Start {a:.2f} s, Anlaut {onset:.2f} s, stumm {m0:.2f}–{m1:.2f} s")
+        print(f"Piep {c['text']!r}: Whisper-Start {a:.2f} s, stumm {m0:.2f}–{m1:.2f} s (Anlaut hörbar)")
 
     # --- Musik ---
     mstart, sstart = scen["montage"]["startMs"] / 1000, scen["slowmo"]["startMs"] / 1000
