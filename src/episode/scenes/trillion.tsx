@@ -94,15 +94,17 @@ export const Hook: React.FC = () => {
   const wAcc = W("account", 0.3);
   const c = [W("One", 0.42), W("Easy", 0.78)];
   const { i, f, len } = shots(frame, c, duration);
-  const note = ramp(frame, wAcc - 8, wAcc + 4);
-  const bal = frame >= wAcc - 2 ? "$1,000,000,000,000" : "$0.00";
+  const tDep = wTril + 4; // Einzahlung schon bei „trillion“ (Bewegung direkt nach dem Cover)
+  const note = ramp(frame, tDep - 4, tDep + 5);
+  const bal = frame >= tDep ? "$1,000,000,000,000" : "$0.00";
+  void wAcc;
   if (i === 0)
     return (
       <>
         <VoidWorld frame={frame} note={note} balance={bal} />
-        <Bills t={frame - wAcc - 2} center={[0, 4.4, -2.4]} mode="burst" dir={[0, 0.3, 1.5]} count={90} speed={1.1} seed={3} />
+        <Bills t={frame - tDep - 3} center={[0, 4.4, -2.4]} mode="burst" dir={[0, 0.3, 1.5]} count={110} speed={1.15} seed={3} />
         <Glow at={[0, 4.6, -2.2]} size={6 * ease01(ramp(frame, wTril, wAcc))} color={M.green} opacity={0.5} />
-        <S f={f} len={len} a={frameOn([0, 4.3, -2.6], 9.2, 0.52, 0.5, [0, 0.04, 1])} b={frameOn([0, 4.5, -2.6], 7.4, 0.5, 0.5, [0, 0.04, 1])} shake={0.02} />
+        <S f={f} len={len} a={frameOn([0, 4.3, -2.6], 9.6, 0.52, 0.5, [0, 0.04, 1])} b={frameOn([0, 4.5, -2.6], 6.8, 0.5, 0.5, [0, 0.04, 1])} shake={frame >= tDep && frame < tDep + 10 ? 0.12 : 0.02} ease="out" />
       </>
     );
   if (i === 1) {
@@ -195,7 +197,7 @@ export const Car: React.FC = () => {
           armR={{ up: 0.3, out: 0.35, bend: 1.2 }}
         />
         {slapped ? <Spray t={frame - wGrand} origin={[1.4, 1.2, 1.7]} dir={[0, 0.12, 0.05]} spread={0.5} count={40} color={M.green} size={0.25} g={0.004} life={14} additive seed={2} /> : null}
-        <S f={f} len={len} a={frameOn([1.4, 1.5, 1.0], 7.2, 0.5, 0.5, [0.55, 0.1, 1])} b={frameOn([1.5, 1.6, 1.0], 6.4, 0.5, 0.5, [0.5, 0.1, 1])} />
+        <S f={f} len={len} a={frameOn([1.0, 1.0, 0.8], 8.4, 0.6, 0.5, [0.75, 0.14, 1])} b={frameOn([1.1, 1.0, 0.8], 7.6, 0.6, 0.5, [0.7, 0.13, 1])} />
       </>
     );
   }
@@ -265,21 +267,23 @@ export const Mansion: React.FC = () => {
   const c = [W("half", 0.5)];
   const { i, f, len } = shots(frame, c, duration);
   if (i === 0) {
-    const u = Math.min(1, f / Math.max(18, len * 0.75));
-    const x = -4.5 + u * 4.5;
-    const y = 0.2 + Math.sin(u * Math.PI) * 3.2 - (u >= 1 ? 1.2 : 0);
-    const land = Math.max(0, f - Math.max(18, len * 0.75));
+    const T0 = Math.max(18, len * 0.72);
+    const u = Math.min(1, f / T0);
+    const x = -1.6 + u * 1.6;
+    const z = -1.0 + u * 1.6;
+    const y = 3.65 + Math.sin(u * Math.PI) * 1.6 - u * 3.65 - (u >= 1 ? 1.4 : 0);
+    const land = Math.max(0, f - T0);
     return (
       <>
         <color attach="background" args={[M.navy]} />
-        {fog("#081124", 25, 90)}
+        {fog("#081124", 30, 110)}
         <Dome id="villa" top="#02040C" mid="#0B1430" low="#1A2A50" />
         <Stars />
         <Villa frame={frame} />
-        <You frame={frame} position={[x, y, 1.8]} rotation={[u * 1.2, 0.4, 0]} eyes="happy" mouth="grin" brows={1} armL={{ up: 1.0, out: -0.2, bend: 1.8 }} armR={{ up: 1.0, out: -0.2, bend: 1.8 }} sit={u > 0.15 && u < 1 ? 1 : 0} />
-        {land > 0 ? <Spray t={land} origin={[0, 0.3, 1.8]} dir={[0, 0.35, 0.05]} spread={0.55} count={220} color="#BFF6FF" size={0.35} g={0.012} life={40} seed={4} opacity={0.85} /> : null}
-        <Rig rim="#7FD8FF" key1="#FFE2B0" k={1.6} f={1.2} amb={0.45} />
-        <S f={f} len={len} a={frameOn([-1, 2.4, -1.5], 15, 0.52, 0.5, [0.25, 0.42, 1])} b={frameOn([-0.8, 2.2, -1.2], 13.5, 0.52, 0.5, [0.22, 0.4, 1])} />
+        <You frame={frame} position={[x, y, z]} rotation={[u * 1.4, 0.3, 0]} eyes="happy" mouth="grin" brows={1} armL={{ up: 1.0, out: -0.2, bend: 1.8 }} armR={{ up: 1.0, out: -0.2, bend: 1.8 }} sit={u > 0.1 && u < 1 ? 1 : 0} />
+        {land > 0 ? <Spray t={land} origin={[0, 0.3, 0.6]} dir={[0, 0.38, 0.06]} spread={0.55} count={240} color="#BFF6FF" size={0.36} g={0.012} life={40} seed={4} opacity={0.85} /> : null}
+        <Rig rim="#7FD8FF" key1="#FFE2B0" k={1.4} f={1.0} amb={0.4} />
+        <S f={f} len={len} a={frameOn([0.3, 4.6, -3], 20, 0.5, 0.5, [0.55, 0.16, 1])} b={frameOn([0.3, 4.4, -3], 18, 0.5, 0.5, [0.5, 0.15, 1])} />
       </>
     );
   }
@@ -294,7 +298,7 @@ export const Mansion: React.FC = () => {
       <Yacht frame={frame} />
       <You frame={frame} position={bow} rotation={[0, 1.15, 0]} eyes="happy" mouth="grin" brows={0.8} armL={{ up: 0.3, out: 1.45, bend: 0.1 }} armR={{ up: 0.3, out: 1.45, bend: 0.1 }} />
       <Rig rim="#9FC8FF" key1="#DDE8FF" k={1.8} f={1.5} amb={0.45} />
-      <S f={f} len={len} a={frameOn([7.5, 4.2, 0], 10.5, 0.55, 0.5, [1, 0.22, 0.6])} b={frameOn([7.8, 4.0, 0], 9.2, 0.55, 0.5, [1, 0.2, 0.75])} shake={0.01} />
+      <S f={f} len={len} a={frameOn([8.2, 3.6, 0], 10.5, 0.52, 0.5, [1, 0.13, 0.72])} b={frameOn([8.5, 3.6, 0], 9.4, 0.52, 0.5, [1, 0.12, 0.8])} shake={0.01} />
     </>
   );
 };
@@ -318,7 +322,7 @@ const ReceiptWorld: React.FC<{ readonly unroll: number }> = ({ unroll }) => (
 
 export const Check: React.FC = () => {
   const { frame, duration, W } = useWords();
-  const c = [W("Zero", 0.3), W("You're", 0.62)];
+  const c = [W("Zero", 0.3), W("Rookie", 0.62)];
   const { i, f, len } = shots(frame, c, duration);
   const you: V3 = [0.6, 0, 1.0];
   if (i === 0)
@@ -376,8 +380,8 @@ export const Montage: React.FC = () => {
           <group position={[0, 0, 0]}>
             <GoldToilet />
           </group>
-          {you({ position: [0, 0.55, 0.15], sit: 1, crown: true, armR: { up: 1.6, out: 0.1, bend: 1.2 }, armL: { up: 0.3, out: 0.3 } })}
-          {cam([0, 2.0, 0.3], 4.6)}
+          {you({ position: [0, 0.55, 0.15], sit: 1, crown: true, armR: { up: 2.6, out: 0.3, bend: 0.4 }, armL: { up: 0.3, out: 0.3 } })}
+          {cam([0, 1.9, 0], 5.0, [0.85, 0.22, 1])}
         </>
       );
     case 2:
@@ -476,19 +480,19 @@ const FurnaceWorld: React.FC<{ readonly frame: number; readonly web?: number; re
         <boxGeometry args={[18, 10, 0.3]} />
         <meshStandardMaterial color={red ? "#2A0A0E" : "#1A1214"} roughness={0.9} />
       </mesh>
-      <mesh position={[-5, 4.5, -3.0]}>
-        <planeGeometry args={[2.6, 2.2]} />
+      <mesh position={[-2.6, 5.7, -3.0]}>
+        <planeGeometry args={[1.8, 1.4]} />
         <meshBasicMaterial color={sky >= 0 ? `hsl(${210 - day * 170}, ${40 + day * 40}%, ${8 + day * 50}%)` : "#0B1430"} toneMapped={false} />
       </mesh>
       {sky >= 0 ? (
-        <mesh position={[-5 + Math.cos(sky) * 0.9, 4.5 + Math.sin(sky) * 0.8, -2.98]}>
-          <circleGeometry args={[0.22, 20]} />
+        <mesh position={[-2.6 + Math.cos(sky) * 0.6, 5.7 + Math.sin(sky) * 0.45, -2.98]}>
+          <circleGeometry args={[0.16, 20]} />
           <meshBasicMaterial color={day > 0.5 ? "#FFE9A8" : "#E8EEFF"} toneMapped={false} />
         </mesh>
       ) : null}
       {[-1, 1].map((s) => (
-        <mesh key={s} position={[-5 + s * 1.35, 4.5, -2.95]}>
-          <boxGeometry args={[0.12, 2.4, 0.1]} />
+        <mesh key={s} position={[-2.6 + s * 0.95, 5.7, -2.95]}>
+          <boxGeometry args={[0.12, 1.6, 0.1]} />
           <meshStandardMaterial color="#2B2B2B" />
         </mesh>
       ))}
@@ -515,14 +519,14 @@ export const Throw: React.FC = () => {
         <Floor color="#120E16" rough={0.6} />
         <You frame={frame} position={[0, 0, 0.5]} rotation={[0, 0.1, 0]} eyes="lid" brows={-1} mouth="frown" armL={{ up: 0.4 + fl * 2.4, out: 0.6, bend: 0.2 }} armR={{ up: 0.4 + fl * 2.4, out: 0.6, bend: 0.2 }} />
         {[0, 1, 2, 3].map((k) => {
-          const tt = Math.max(0, f - 3);
-          const vx = [-0.16, -0.06, 0.06, 0.16][k];
+          const tt = Math.max(0, f - 4);
+          const vx = [-0.02, -0.008, 0.008, 0.02][k];
           return (
             <Bag
               key={k}
               color={["#111111", "#F2F2F2", "#C8102E", M.gold][k]}
-              position={[(k - 1.5) * 0.5 + vx * tt, 2.6 + 0.2 * tt - 0.009 * tt * tt, 0.9 + 0.03 * tt]}
-              rotation={[tt * 0.15 * (k + 1), tt * 0.07, tt * 0.1]}
+              position={[[-0.7, -0.25, 0.25, 0.7][k] + vx * 1.4 * tt, 2.3 + (0.07 + k * 0.008) * tt - 0.0019 * tt * tt, 0.9 + 0.01 * tt]}
+              rotation={[tt * 0.08 * (k + 1), tt * 0.05, tt * 0.06]}
               scale={1.1}
             />
           );
@@ -538,14 +542,14 @@ export const Throw: React.FC = () => {
         <FurnaceWorld frame={frame} />
         <You frame={frame} position={FURNACE_YOU} rotation={[0, -0.45, 0]} eyes="happy" mouth="grin" brows={0.6} {...shovelArms(frame * 0.35)} holdL={<Shovel />} />
         <Spray t={(frame * 1) % 20} origin={[0, 1.8, 0.8]} dir={[0, 0.12, 0.04]} spread={0.4} count={50} color="#FFB347" size={0.12} g={-0.0008} life={20} additive seed={frame % 3} />
-        <S f={f} len={len} a={frameOn([1.0, 2.2, 0.6], 6.6, 0.5, 0.5, [0.3, 0.1, 1])} b={frameOn([1.0, 2.2, 0.6], 5.8, 0.5, 0.5, [0.28, 0.1, 1])} />
+        <S f={f} len={len} a={frameOn([1.2, 2.3, 1.0], 7.0, 0.5, 0.5, [0.12, 0.1, 1])} b={frameOn([1.2, 2.3, 1.0], 6.2, 0.5, 0.5, [0.1, 0.1, 1])} />
       </>
     );
   return (
     <>
       <FurnaceWorld frame={frame} sky={frame * 0.9} />
       <You frame={frame} position={FURNACE_YOU} rotation={[0, -0.45, 0]} eyes="lid" mouth="flat" brows={0} {...shovelArms(frame * 1.4)} holdL={<Shovel />} />
-      <S f={f} len={len} a={frameOn([-0.5, 3.0, -0.5], 9.5, 0.5, 0.5, [0.25, 0.12, 1])} shake={0.004} />
+      <S f={f} len={len} a={frameOn([0.5, 3.0, 0.0], 9.4, 0.5, 0.5, [0.12, 0.12, 1])} shake={0.004} />
     </>
   );
 };
@@ -743,26 +747,16 @@ export const Outro: React.FC = () => {
         <S f={f} len={len} a={frameOn([0, 2.2, 0], 5.2, 0.5, 0.5, [0.12, 0.05, 1])} b={frameOn([0, 2.3, 0], 4.2, 0.5, 0.5, [0.1, 0.05, 1])} />
       </>
     );
-  const lift = ramp(f, 2, 10);
+  const lift = ramp(f, 1, 8);
   return (
     <>
       <CellWorld />
-      <You
-        frame={frame}
-        position={you}
-        eyes="open"
-        brows={0.6}
-        mouth="smirk"
-        look={[0, 0]}
-        armL={{ up: 1.45, out: 0.35, bend: 0.5 }}
-        armR={{ up: 0.4 + lift * 1.2, out: 0.15, bend: 0.4 + lift * 1.0 }}
-        holdR={
-          <group position={[0, 0.1, 0.15]} rotation={[-0.2, 0, 0]} scale={0.14}>
-            <Phone frame={frame} balance="$1,000,000,000,000" note={ramp(f, 6, 14)} />
-          </group>
-        }
-      />
-      <S f={f} len={len} a={frameOn([0, 2.3, 0], 2.6, 0.48, 0.5, [0.04, 0.03, 1])} b={frameOn([0, 2.35, 0], 2.2, 0.47, 0.5, [0.03, 0.03, 1])} ease="out" />
+      <You frame={frame} position={you} eyes="open" brows={0.6} mouth="smirk" look={[0.35, 0]} armL={{ up: 1.45, out: 0.35, bend: 0.5 }} armR={{ up: 0.3 + lift * 0.95, out: -0.05, bend: 0.3 + lift * 1.1 }} />
+      <group position={[0.7, 1.2 + lift * 0.62, 0.32]} rotation={[0, -0.2, 0]} scale={0.2}>
+        <Phone frame={frame} balance="$1,000,000,000,000" note={ramp(f, 5, 12)} />
+      </group>
+      <pointLight position={[0.6, 2.3, 1.2]} color={M.green} intensity={3 * lift} distance={3} />
+      <S f={f} len={len} a={frameOn([0.18, 2.3, 0], 3.2, 0.48, 0.5, [0.04, 0.03, 1])} b={frameOn([0.18, 2.33, 0], 2.85, 0.47, 0.5, [0.03, 0.03, 1])} ease="out" />
     </>
   );
 };
@@ -794,7 +788,7 @@ export const balanceAfter = (b0: number, d: number) => {
 /** Kontostand/Balken zum Zeitpunkt ms (alle Werte aus Wort-Ankern, Herleitung docs/quellen-trillion.md). */
 export const hudAt = (tl: Timeline, caps: readonly Caption[], ms: number): HudState => {
   const w = (scene: string, word: string, frac = 0, nth = 1) => wordMs(tl, caps, scene, word, frac, nth);
-  const tAcc = w("hook", "account", 0.3);
+  const tAcc = w("hook", "trillion", 0.05) + 133; // = Einzahlung im Bild (Hook, tDep)
   const steps: [number, number][] = [
     [w("car", "grand", 0.3), 4e5],
     [w("more", "thousand", 0.2), 4e8],
@@ -876,7 +870,7 @@ export const hudAt = (tl: Timeline, caps: readonly Caption[], ms: number): HudSt
   }
   spent = T - balance;
   const pop = ms >= lastStep && ms < lastStep + 330 ? 1 - (ms - lastStep) / 330 : 0;
-  return { spent: ms < tAcc ? 0 : spent, balance, mode, day, pop, glitch, big, bigK };
+  return { spent: ms < tAcc + 450 ? 0 : spent, balance, mode, day, pop, glitch, big, bigK };
 };
 
 const money = (v: number) => "$" + Math.round(v).toLocaleString("en-US");

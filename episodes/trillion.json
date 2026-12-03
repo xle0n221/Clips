@@ -5,7 +5,9 @@
  "voice": "tay",
  "voicePreset": "witzig",
  "years": [],
- "say": {},
+ "say": {
+  "zero zero zero zero four": "zero zero, zero zero, four"
+ },
  "captionStyle": "phrase-yellow",
  "speed": 1.0,
  "pauseMs": 480,
@@ -236,8 +238,8 @@
     "end_db": 4.5,
     "gain_db": -0.5
    },
-   "text": "Add it all up. Zero point one percent. You're not even *trying*.",
-   "visual": "SHOT 1: riesiger Kassenbon rollt von oben bis auf den Boden, YOU darunter; SHOT 2 ('Zero'): YOU starrt nach oben zum Balken, Schweißtropfen; SHOT 3 ('You're'): YOU zuckt verlegen mit den Schultern",
+   "text": "Add it all up. Zero point one percent. *Rookie* numbers.",
+   "visual": "SHOT 1: riesiger Kassenbon rollt von oben bis auf den Boden, YOU darunter; SHOT 2 ('Zero'): YOU starrt nach oben zum Balken, Schweißtropfen; SHOT 3 ('Rookie'): YOU zuckt verlegen mit den Schultern",
    "sources": [
     "Summe 1.000.400.000 $ / 1e12 = 0,10004 % ≈ 0,1 % (docs/quellen-trillion.md)."
    ],
@@ -247,15 +249,14 @@
      "beat": "zero"
     },
     {
-     "word": "You're",
-     "beat": "trying"
+     "word": "Rookie",
+     "beat": "rookie"
     }
    ],
    "captions": [
     "Add it all up.",
     "Zero point one percent.",
-    "You're not",
-    "even trying."
+    "Rookie numbers."
    ]
   },
   {
@@ -334,7 +335,7 @@
    "section": "twist",
    "delivery": "tense",
    "emotion": {
-    "exag": 0.45,
+    "exag": 0.5,
     "cfg": 1.0,
     "temp": 0.75,
     "speed": 1.0,
@@ -467,5 +468,5 @@
    ]
   }
  ],
- "note": "v1 (03.12.2026). Grundlage docs/paket-trillion.md (Drehbuch 156 W) mit Änderungen: (1) 'Rome wasn't built yet' gestrichen – falsch: 2.738 Jahre vor 2026 ≈ 712 v. Chr., überlieferte Gründung Roms 753 v. Chr.; ersetzt durch 'You'd be dead for most of them.' (2) 'Buy the factory' und 'Your own island' gestrichen – ohne Preis wäre die Summe '0,1 %' nicht prüfbar. (3) 'You can't spend it' → 'Bro, you're cooked' (stimmt nur unter der Bedingung 1 Mio/Tag). (4) Hook 'One rule: spend every cent.' statt 'Spend every cent, and it's yours.' (klarer). 145 Wörter. Stimme: Nutzer 03.12.2026 'Nimm tays stimme'. | v1.1 (03.12.2026): Aussprache-Prüfung ohne Ziffern (qc_words) nach Fund 'zero point zero zero zero four' (eine Null fehlte); Satzende-Absenkung 7 → 4,5 dB (letztes Wort wurde überhört: 'trying' → 'try it'); 'a hundred and nine' wie gesprochen."
+ "note": "v1 (03.12.2026). Grundlage docs/paket-trillion.md (Drehbuch 156 W) mit Änderungen: (1) 'Rome wasn't built yet' gestrichen – falsch: 2.738 Jahre vor 2026 ≈ 712 v. Chr., überlieferte Gründung Roms 753 v. Chr.; ersetzt durch 'You'd be dead for most of them.' (2) 'Buy the factory' und 'Your own island' gestrichen – ohne Preis wäre die Summe '0,1 %' nicht prüfbar. (3) 'You can't spend it' → 'Bro, you're cooked' (stimmt nur unter der Bedingung 1 Mio/Tag). (4) Hook 'One rule: spend every cent.' statt 'Spend every cent, and it's yours.' (klarer). 145 Wörter. Stimme: Nutzer 03.12.2026 'Nimm tays stimme'. | v1.1 (03.12.2026): Aussprache-Prüfung ohne Ziffern (qc_words) nach Fund 'zero point zero zero zero four' (eine Null fehlte); Satzende-Absenkung 7 → 4,5 dB (letztes Wort wurde überhört: 'trying' → 'try it'); 'a hundred and nine' wie gesprochen. | v1.2: Nullen-Kette für die Sprachausgabe in Zweiergruppen (say), Untertitel unverändert – Chatterbox sprach in 4 Aufnahmen nur drei Nullen. | v1.3: 'You're not even trying.' → 'Rookie numbers.' (TAY-Klang: im Satzfluss als 'you might even try it' gehört); Twist neu aufgenommen (leiser Vorlaut vor 'Plot')."
 }

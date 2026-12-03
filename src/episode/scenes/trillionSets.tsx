@@ -993,54 +993,79 @@ export const Palm: React.FC<{ readonly at: V3; readonly h?: number; readonly lea
   </group>
 );
 
-/** Moderne Villa (Nacht): Glasfront warm, Pool türkis. Ursprung = Mitte Pool-Terrasse. */
-export const Villa: React.FC<{ readonly frame: number }> = ({ frame }) => (
-  <group>
-    {/* Hügel */}
-    <mesh position={[0, -6.2, -6]} scale={[30, 7, 22]}>
-      <sphereGeometry args={[1, 32, 16]} />
-      <Std color="#0C1A16" rough={0.95} />
-    </mesh>
-    {/* Terrasse */}
-    <mesh position={[0, 0.0, -1]} receiveShadow>
-      <boxGeometry args={[22, 0.4, 14]} />
-      <Std color="#D8D4CC" rough={0.7} />
-    </mesh>
-    {/* Pool */}
-    <mesh position={[0, 0.21, 1.8]} rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[10, 4.2]} />
-      <meshStandardMaterial color="#18D6E8" emissive="#0EA7C4" emissiveIntensity={1.2 + 0.15 * Math.sin(frame * 0.2)} roughness={0.05} metalness={0.2} />
-    </mesh>
-    <pointLight position={[0, 1, 1.8]} color="#2BE3FF" intensity={8} distance={10} />
-    {/* Erdgeschoss Glas */}
-    <mesh position={[0, 1.8, -5]} castShadow>
-      <boxGeometry args={[16, 3.2, 5]} />
-      <meshStandardMaterial color="#FFD9A0" emissive="#FFB85C" emissiveIntensity={0.9} roughness={0.2} />
-    </mesh>
-    {[-6, -3, 0, 3, 6].map((x) => (
-      <mesh key={x} position={[x, 1.8, -2.48]}>
-        <boxGeometry args={[0.18, 3.2, 0.1]} />
-        <Std color="#1A1A1A" />
+/** Moderne Villa (Nacht), hochkant gedacht: drei Etagen, warme Fensterraster, Balkon, Pool davor, Palmen.
+ *  Ursprung = Mitte Pool-Kante vorn; Haus steht bei z ≈ −5, Balkon (Absprung) bei y ≈ 6,1, z ≈ −2,2. */
+export const Villa: React.FC<{ readonly frame: number }> = ({ frame }) => {
+  const win = (w: number, h: number, nx: number, at: V3, warm = "#FFC877") => (
+    <group position={at}>
+      <mesh>
+        <boxGeometry args={[w, h, 0.12]} />
+        <meshStandardMaterial color="#FFE3B3" emissive={warm} emissiveIntensity={1.15} roughness={0.15} />
       </mesh>
-    ))}
-    {/* Obergeschoss weiß, auskragend */}
-    <mesh position={[2, 4.3, -4.2]} castShadow>
-      <boxGeometry args={[18, 1.8, 7.2]} />
-      <Std color="#F2F0EA" rough={0.6} />
-    </mesh>
-    <mesh position={[2, 4.3, -0.59]}>
-      <boxGeometry args={[14, 1.0, 0.05]} />
-      <meshStandardMaterial color="#FFE2B0" emissive="#FFB85C" emissiveIntensity={1.1} />
-    </mesh>
-    <mesh position={[2, 5.3, -4.2]}>
-      <boxGeometry args={[19, 0.25, 8]} />
-      <Std color="#2B2B2B" rough={0.6} />
-    </mesh>
-    <Palm at={[-9.5, 0.2, 0.5]} h={6.5} lean={0.12} dark />
-    <Palm at={[9.5, 0.2, 0.2]} h={5.8} lean={-0.15} dark />
-    <Palm at={[-7.2, 0.2, -1.2]} h={4.6} lean={-0.1} dark />
-  </group>
-);
+      {Array.from({ length: nx - 1 }, (_, i) => (
+        <mesh key={i} position={[-w / 2 + ((i + 1) * w) / nx, 0, 0.07]}>
+          <boxGeometry args={[0.1, h, 0.05]} />
+          <meshStandardMaterial color="#1C1C1C" />
+        </mesh>
+      ))}
+    </group>
+  );
+  return (
+    <group>
+      {/* Hügel + Terrasse */}
+      <mesh position={[0, -6.4, -6]} scale={[30, 6.5, 20]}>
+        <sphereGeometry args={[1, 32, 16]} />
+        <Std color="#0B1814" rough={0.95} />
+      </mesh>
+      <mesh position={[0, 0.0, -1.5]} receiveShadow>
+        <boxGeometry args={[18, 0.4, 11]} />
+        <Std color="#5E5A55" rough={0.7} />
+      </mesh>
+      {/* Pool (leuchtet), Unterwasserlichter */}
+      <mesh position={[0, 0.215, 0.6]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[9, 3.6]} />
+        <meshStandardMaterial color="#1FE3F0" emissive="#0EB5D0" emissiveIntensity={1.4 + 0.2 * Math.sin(frame * 0.2)} roughness={0.05} metalness={0.2} />
+      </mesh>
+      <pointLight position={[0, 1.2, 0.8]} color="#2BE3FF" intensity={14} distance={9} />
+      {/* Erdgeschoss: Glasfront */}
+      <mesh position={[0, 1.85, -5.2]} castShadow>
+        <boxGeometry args={[11, 3.3, 5.5]} />
+        <Std color="#E9E5DC" rough={0.6} />
+      </mesh>
+      {win(10, 2.6, 6, [0, 1.75, -2.42])}
+      {/* 1. OG: weiß, auskragend, mit Balkon */}
+      <mesh position={[0.8, 4.55, -4.6]} castShadow>
+        <boxGeometry args={[13, 2.1, 6.2]} />
+        <Std color="#F4F1EA" rough={0.55} />
+      </mesh>
+      {win(11.4, 1.3, 7, [0.8, 4.6, -1.47], "#FFB85C")}
+      <mesh position={[0.8, 3.52, -1.35]}>
+        <boxGeometry args={[13.2, 0.14, 1.6]} />
+        <Std color="#F4F1EA" rough={0.55} />
+      </mesh>
+      <mesh position={[0.8, 4.0, -0.58]}>
+        <boxGeometry args={[13.2, 0.9, 0.06]} />
+        <meshPhysicalMaterial color="#AFC8D8" transparent opacity={0.35} roughness={0.05} />
+      </mesh>
+      {/* 2. OG: Penthouse-Glas */}
+      <mesh position={[-1.2, 6.75, -5.2]} castShadow>
+        <boxGeometry args={[7.6, 2.2, 4.6]} />
+        <Std color="#E9E5DC" rough={0.6} />
+      </mesh>
+      {win(7.0, 1.7, 5, [-1.2, 6.75, -2.86], "#FFD08A")}
+      {[3.62, 5.62, 7.92].map((y, k) => (
+        <mesh key={y} position={[k === 2 ? -1.2 : k === 1 ? 0.8 : 0, y, -4.6]}>
+          <boxGeometry args={[k === 2 ? 8.2 : k === 1 ? 13.6 : 11.6, 0.22, k === 2 ? 5.2 : 6.8]} />
+          <Std color="#2A2A2A" rough={0.6} />
+        </mesh>
+      ))}
+      <Palm at={[-7.6, 0.2, -1.0]} h={8.2} lean={0.1} dark />
+      <Palm at={[7.8, 0.2, -1.4]} h={7.2} lean={-0.12} dark />
+      <Palm at={[-5.6, 0.2, 0.6]} h={5.4} lean={-0.08} dark />
+      <pointLight position={[0, 5, 3]} color="#FFC877" intensity={10} distance={16} />
+    </group>
+  );
+};
 
 /** Superyacht (Nacht), Bug zeigt nach +x. Ursprung = Wasserlinie Mitte. */
 export const Yacht: React.FC<{ readonly frame: number }> = ({ frame }) => {
@@ -1060,8 +1085,14 @@ export const Yacht: React.FC<{ readonly frame: number }> = ({ frame }) => {
   return (
     <group position={[0, bob, 0]} rotation={[Math.sin(frame * 0.04) * 0.012, 0, 0]}>
       <mesh geometry={hull} castShadow>
-        <meshPhysicalMaterial color="#F4F6F8" roughness={0.25} metalness={0.1} clearcoat={1} />
+        <meshPhysicalMaterial color="#121A2C" roughness={0.2} metalness={0.4} clearcoat={1} />
       </mesh>
+      {/* Wasserlinie: blaues Unterwasserlicht */}
+      <mesh position={[0, 0.06, 2.42]}>
+        <boxGeometry args={[18, 0.08, 0.02]} />
+        <meshBasicMaterial color="#3FA9FF" toneMapped={false} />
+      </mesh>
+      <pointLight position={[0, -0.2, 3.5]} color="#3FA9FF" intensity={8} distance={8} />
       <mesh position={[0, 1.4, 0]}>
         <boxGeometry args={[17.4, 0.25, 4.75]} />
         <meshBasicMaterial color="#0B1020" toneMapped={false} />

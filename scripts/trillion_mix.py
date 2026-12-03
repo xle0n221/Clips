@@ -30,7 +30,7 @@ CUTS = {
     "car": [("Watch", 0.38, 1), ("Zero", 0.55, 1)],
     "more": [("The", 0.5, 1)],
     "mansion": [("half", 0.5, 1)],
-    "check": [("Zero", 0.3, 1), ("You're", 0.62, 1)],
+    "check": [("Zero", 0.3, 1), ("Rookie", 0.62, 1)],
     "throw": [("Just", 0.3, 1), ("A", 0.55, 1)],
     "years": [("You'd", 0.55, 1)],
     "twist": [("At", 0.4, 1)],
@@ -143,8 +143,9 @@ def main() -> None:
     t_plot, t_never = wt("twist", "Plot"), wt("twist", "never", 0.25)
 
     # --- Musik: Drill, Drops auf Bild 1, Montage-Start und „never“, Montage voll ---
-    plan = {"drops": [0.0, m0, t_never], "full": (m0, m1)}
-    mus = music.render(total, "drill", 142, seed=music.seed_from("trillion"), plan=plan)
+    # Eigene Variante (nicht wie TRX: c-Moll, i–VI–iv–V, 145 BPM): f-Moll, i–VII–VI–V (andalusische Kadenz), 140 BPM
+    plan = {"drops": [0.0, m0, t_never], "full": (m0, m1), "bass": [0, 10, 8, 7]}
+    mus = music.render(total, "drill", 140, seed=music.seed_from("trillion"), plan=plan, key=5)
     mus = np.interp(np.arange(n) / SR, np.arange(len(mus)) / music.SR, mus, right=0.0)
     gdb = np.full(n, -13.0)
     gdb[: int(0.9 * SR)] = -4.0  # Kalt-Start-Drop hörbar unter dem ersten Wort

@@ -1,0 +1,211 @@
+{
+ "id": "trillion",
+ "title": "Could You Spend a Trillion Dollars?",
+ "durationMs": 61970,
+ "scenes": [
+  {
+   "id": "hook",
+   "startMs": 150,
+   "endMs": 6050
+  },
+  {
+   "id": "car",
+   "startMs": 6050,
+   "endMs": 12820
+  },
+  {
+   "id": "more",
+   "startMs": 12820,
+   "endMs": 16360
+  },
+  {
+   "id": "mansion",
+   "startMs": 16360,
+   "endMs": 20410
+  },
+  {
+   "id": "check",
+   "startMs": 20410,
+   "endMs": 24090
+  },
+  {
+   "id": "montage",
+   "startMs": 24090,
+   "endMs": 27960,
+   "act": "glory"
+  },
+  {
+   "id": "throw",
+   "startMs": 27960,
+   "endMs": 34290
+  },
+  {
+   "id": "years",
+   "startMs": 34290,
+   "endMs": 39200
+  },
+  {
+   "id": "twist",
+   "startMs": 39200,
+   "endMs": 46020,
+   "act": "fall"
+  },
+  {
+   "id": "reverse",
+   "startMs": 46020,
+   "endMs": 52530,
+   "act": "fall"
+  },
+  {
+   "id": "trap",
+   "startMs": 52530,
+   "endMs": 56840,
+   "act": "fall"
+  },
+  {
+   "id": "outro",
+   "startMs": 56840,
+   "endMs": 61370,
+   "act": "fall"
+  }
+ ],
+ "cues": [
+  {
+   "beat": "rule",
+   "scene": "hook",
+   "atMs": 3040
+  },
+  {
+   "beat": "easy",
+   "scene": "hook",
+   "atMs": 5080
+  },
+  {
+   "emph": true,
+   "scene": "hook",
+   "atMs": 280
+  },
+  {
+   "beat": "watch",
+   "scene": "car",
+   "atMs": 8690
+  },
+  {
+   "beat": "zero",
+   "scene": "car",
+   "atMs": 9890
+  },
+  {
+   "beat": "bar",
+   "scene": "more",
+   "atMs": 14770
+  },
+  {
+   "emph": true,
+   "scene": "more",
+   "atMs": 15590
+  },
+  {
+   "beat": "yacht",
+   "scene": "mansion",
+   "atMs": 18910
+  },
+  {
+   "beat": "zero",
+   "scene": "check",
+   "atMs": 21780
+  },
+  {
+   "beat": "rookie",
+   "scene": "check",
+   "atMs": 22880
+  },
+  {
+   "emph": true,
+   "scene": "check",
+   "atMs": 22880
+  },
+  {
+   "beat": "burn",
+   "scene": "throw",
+   "atMs": 30200
+  },
+  {
+   "beat": "day",
+   "scene": "throw",
+   "atMs": 30900
+  },
+  {
+   "emph": true,
+   "scene": "throw",
+   "atMs": 30320
+  },
+  {
+   "beat": "dead",
+   "scene": "years",
+   "atMs": 37450
+  },
+  {
+   "emph": true,
+   "scene": "years",
+   "atMs": 37850
+  },
+  {
+   "beat": "vault",
+   "scene": "twist",
+   "atMs": 41610
+  },
+  {
+   "emph": true,
+   "scene": "twist",
+   "atMs": 40470
+  },
+  {
+   "beat": "earn",
+   "scene": "reverse",
+   "atMs": 48530
+  },
+  {
+   "beat": "back",
+   "scene": "reverse",
+   "atMs": 50590
+  },
+  {
+   "emph": true,
+   "scene": "reverse",
+   "atMs": 51410
+  },
+  {
+   "beat": "grave",
+   "scene": "trap",
+   "atMs": 54810
+  },
+  {
+   "emph": true,
+   "scene": "trap",
+   "atMs": 53710
+  },
+  {
+   "beat": "could",
+   "scene": "outro",
+   "atMs": 60140
+  },
+  {
+   "emph": true,
+   "scene": "outro",
+   "atMs": 58960
+  }
+ ],
+ "cover": {
+  "text": "CAN YOU SPEND $1 TRILLION?",
+  "frames": 15
+ },
+ "captionStyle": "phrase-yellow",
+ "endCard": {
+  "handle": "KnowToon",
+  "title": "Could you spend it?",
+  "cta": "Comment.",
+  "seconds": 2,
+  "accent": "#19E57A"
+ }
+}

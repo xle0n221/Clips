@@ -1,0 +1,1017 @@
+[
+ {
+  "text": "A",
+  "startMs": 160,
+  "endMs": 280,
+  "timestampMs": 220,
+  "confidence": null
+ },
+ {
+  "text": " trillion",
+  "startMs": 280,
+  "endMs": 680,
+  "timestampMs": 480,
+  "confidence": null
+ },
+ {
+  "text": " dollars",
+  "startMs": 680,
+  "endMs": 1300,
+  "timestampMs": 990,
+  "confidence": null
+ },
+ {
+  "text": " just",
+  "startMs": 1680,
+  "endMs": 1720,
+  "timestampMs": 1700,
+  "confidence": null
+ },
+ {
+  "text": " hit",
+  "startMs": 1720,
+  "endMs": 2020,
+  "timestampMs": 1870,
+  "confidence": null
+ },
+ {
+  "text": " your",
+  "startMs": 2020,
+  "endMs": 2240,
+  "timestampMs": 2130,
+  "confidence": null
+ },
+ {
+  "text": " account.",
+  "startMs": 2240,
+  "endMs": 2580,
+  "timestampMs": 2410,
+  "confidence": null
+ },
+ {
+  "text": " One",
+  "startMs": 3040,
+  "endMs": 3140,
+  "timestampMs": 3090,
+  "confidence": null
+ },
+ {
+  "text": " rule:",
+  "startMs": 3140,
+  "endMs": 3460,
+  "timestampMs": 3300,
+  "confidence": null
+ },
+ {
+  "text": " spend",
+  "startMs": 3900,
+  "endMs": 3960,
+  "timestampMs": 3930,
+  "confidence": null
+ },
+ {
+  "text": " every",
+  "startMs": 3960,
+  "endMs": 4280,
+  "timestampMs": 4120,
+  "confidence": null
+ },
+ {
+  "text": " cent.",
+  "startMs": 4280,
+  "endMs": 4520,
+  "timestampMs": 4400,
+  "confidence": null
+ },
+ {
+  "text": " Easy,",
+  "startMs": 5080,
+  "endMs": 5080,
+  "timestampMs": 5080,
+  "confidence": null
+ },
+ {
+  "text": " right?",
+  "startMs": 5320,
+  "endMs": 5560,
+  "timestampMs": 5440,
+  "confidence": null
+ },
+ {
+  "text": " Supercar.",
+  "startMs": 6180,
+  "endMs": 6820,
+  "timestampMs": 6500,
+  "confidence": null
+ },
+ {
+  "text": " Four",
+  "startMs": 7660,
+  "endMs": 7660,
+  "timestampMs": 7660,
+  "confidence": null
+ },
+ {
+  "text": " hundred",
+  "startMs": 7660,
+  "endMs": 7660,
+  "timestampMs": 7660,
+  "confidence": null
+ },
+ {
+  "text": " grand.",
+  "startMs": 7660,
+  "endMs": 7980,
+  "timestampMs": 7820,
+  "confidence": null
+ },
+ {
+  "text": " Watch",
+  "startMs": 8690,
+  "endMs": 8750,
+  "timestampMs": 8720,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 8750,
+  "endMs": 8930,
+  "timestampMs": 8840,
+  "confidence": null
+ },
+ {
+  "text": " bar.",
+  "startMs": 8930,
+  "endMs": 9110,
+  "timestampMs": 9020,
+  "confidence": null
+ },
+ {
+  "text": " Zero",
+  "startMs": 9890,
+  "endMs": 10220,
+  "timestampMs": 10055,
+  "confidence": null
+ },
+ {
+  "text": " point",
+  "startMs": 10220,
+  "endMs": 10550,
+  "timestampMs": 10385,
+  "confidence": null
+ },
+ {
+  "text": " zero",
+  "startMs": 10550,
+  "endMs": 10880,
+  "timestampMs": 10715,
+  "confidence": null
+ },
+ {
+  "text": " zero",
+  "startMs": 10880,
+  "endMs": 11210,
+  "timestampMs": 11045,
+  "confidence": null
+ },
+ {
+  "text": " zero",
+  "startMs": 11210,
+  "endMs": 11540,
+  "timestampMs": 11375,
+  "confidence": null
+ },
+ {
+  "text": " zero",
+  "startMs": 11540,
+  "endMs": 11870,
+  "timestampMs": 11705,
+  "confidence": null
+ },
+ {
+  "text": " four",
+  "startMs": 11870,
+  "endMs": 12200,
+  "timestampMs": 12035,
+  "confidence": null
+ },
+ {
+  "text": " percent.",
+  "startMs": 12200,
+  "endMs": 12530,
+  "timestampMs": 12365,
+  "confidence": null
+ },
+ {
+  "text": " Buy",
+  "startMs": 12830,
+  "endMs": 13130,
+  "timestampMs": 12980,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 13130,
+  "endMs": 13370,
+  "timestampMs": 13250,
+  "confidence": null
+ },
+ {
+  "text": " thousand",
+  "startMs": 13370,
+  "endMs": 13950,
+  "timestampMs": 13660,
+  "confidence": null
+ },
+ {
+  "text": " of",
+  "startMs": 13950,
+  "endMs": 14250,
+  "timestampMs": 14100,
+  "confidence": null
+ },
+ {
+  "text": " them.",
+  "startMs": 14250,
+  "endMs": 14410,
+  "timestampMs": 14330,
+  "confidence": null
+ },
+ {
+  "text": " The",
+  "startMs": 14770,
+  "endMs": 14970,
+  "timestampMs": 14870,
+  "confidence": null
+ },
+ {
+  "text": " bar",
+  "startMs": 14970,
+  "endMs": 15190,
+  "timestampMs": 15080,
+  "confidence": null
+ },
+ {
+  "text": " didn't",
+  "startMs": 15190,
+  "endMs": 15390,
+  "timestampMs": 15290,
+  "confidence": null
+ },
+ {
+  "text": " even",
+  "startMs": 15390,
+  "endMs": 15590,
+  "timestampMs": 15490,
+  "confidence": null
+ },
+ {
+  "text": " blink.",
+  "startMs": 15590,
+  "endMs": 15910,
+  "timestampMs": 15750,
+  "confidence": null
+ },
+ {
+  "text": " A",
+  "startMs": 16510,
+  "endMs": 16530,
+  "timestampMs": 16520,
+  "confidence": null
+ },
+ {
+  "text": " hundred",
+  "startMs": 16530,
+  "endMs": 16890,
+  "timestampMs": 16710,
+  "confidence": null
+ },
+ {
+  "text": " million",
+  "startMs": 16890,
+  "endMs": 17310,
+  "timestampMs": 17100,
+  "confidence": null
+ },
+ {
+  "text": " dollar",
+  "startMs": 17310,
+  "endMs": 17750,
+  "timestampMs": 17530,
+  "confidence": null
+ },
+ {
+  "text": " mansion.",
+  "startMs": 17750,
+  "endMs": 18190,
+  "timestampMs": 17970,
+  "confidence": null
+ },
+ {
+  "text": " A",
+  "startMs": 18770,
+  "endMs": 18910,
+  "timestampMs": 18840,
+  "confidence": null
+ },
+ {
+  "text": " half",
+  "startMs": 18910,
+  "endMs": 19130,
+  "timestampMs": 19020,
+  "confidence": null
+ },
+ {
+  "text": " billion",
+  "startMs": 19130,
+  "endMs": 19450,
+  "timestampMs": 19290,
+  "confidence": null
+ },
+ {
+  "text": " dollar",
+  "startMs": 19450,
+  "endMs": 19790,
+  "timestampMs": 19620,
+  "confidence": null
+ },
+ {
+  "text": " yacht.",
+  "startMs": 19790,
+  "endMs": 20030,
+  "timestampMs": 19910,
+  "confidence": null
+ },
+ {
+  "text": " Add",
+  "startMs": 20450,
+  "endMs": 20670,
+  "timestampMs": 20560,
+  "confidence": null
+ },
+ {
+  "text": " it",
+  "startMs": 20670,
+  "endMs": 20810,
+  "timestampMs": 20740,
+  "confidence": null
+ },
+ {
+  "text": " all",
+  "startMs": 20810,
+  "endMs": 20990,
+  "timestampMs": 20900,
+  "confidence": null
+ },
+ {
+  "text": " up.",
+  "startMs": 20990,
+  "endMs": 21270,
+  "timestampMs": 21130,
+  "confidence": null
+ },
+ {
+  "text": " Zero",
+  "startMs": 21780,
+  "endMs": 22055,
+  "timestampMs": 21918,
+  "confidence": null
+ },
+ {
+  "text": " point",
+  "startMs": 22055,
+  "endMs": 22330,
+  "timestampMs": 22192,
+  "confidence": null
+ },
+ {
+  "text": " one",
+  "startMs": 22330,
+  "endMs": 22605,
+  "timestampMs": 22468,
+  "confidence": null
+ },
+ {
+  "text": " percent.",
+  "startMs": 22605,
+  "endMs": 22880,
+  "timestampMs": 22742,
+  "confidence": null
+ },
+ {
+  "text": " Rookie",
+  "startMs": 22880,
+  "endMs": 23380,
+  "timestampMs": 23200,
+  "confidence": null
+ },
+ {
+  "text": " numbers.",
+  "startMs": 23380,
+  "endMs": 23740,
+  "timestampMs": 23560,
+  "confidence": null
+ },
+ {
+  "text": " Fine.",
+  "startMs": 27980,
+  "endMs": 28440,
+  "timestampMs": 28210,
+  "confidence": null
+ },
+ {
+  "text": " Stop",
+  "startMs": 29220,
+  "endMs": 29240,
+  "timestampMs": 29230,
+  "confidence": null
+ },
+ {
+  "text": " shopping.",
+  "startMs": 29240,
+  "endMs": 29560,
+  "timestampMs": 29400,
+  "confidence": null
+ },
+ {
+  "text": " Just",
+  "startMs": 30200,
+  "endMs": 30320,
+  "timestampMs": 30260,
+  "confidence": null
+ },
+ {
+  "text": " burn",
+  "startMs": 30320,
+  "endMs": 30580,
+  "timestampMs": 30450,
+  "confidence": null
+ },
+ {
+  "text": " it.",
+  "startMs": 30580,
+  "endMs": 30780,
+  "timestampMs": 30680,
+  "confidence": null
+ },
+ {
+  "text": " A",
+  "startMs": 30900,
+  "endMs": 31350,
+  "timestampMs": 31150,
+  "confidence": null
+ },
+ {
+  "text": " million",
+  "startMs": 31350,
+  "endMs": 31630,
+  "timestampMs": 31490,
+  "confidence": null
+ },
+ {
+  "text": " dollars",
+  "startMs": 31630,
+  "endMs": 32010,
+  "timestampMs": 31820,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 32010,
+  "endMs": 32210,
+  "timestampMs": 32110,
+  "confidence": null
+ },
+ {
+  "text": " day,",
+  "startMs": 32210,
+  "endMs": 32470,
+  "timestampMs": 32340,
+  "confidence": null
+ },
+ {
+  "text": " every",
+  "startMs": 32850,
+  "endMs": 33010,
+  "timestampMs": 32930,
+  "confidence": null
+ },
+ {
+  "text": " single",
+  "startMs": 33010,
+  "endMs": 33350,
+  "timestampMs": 33180,
+  "confidence": null
+ },
+ {
+  "text": " day.",
+  "startMs": 33350,
+  "endMs": 33770,
+  "timestampMs": 33560,
+  "confidence": null
+ },
+ {
+  "text": " That",
+  "startMs": 34300,
+  "endMs": 34470,
+  "timestampMs": 34385,
+  "confidence": null
+ },
+ {
+  "text": " takes",
+  "startMs": 34470,
+  "endMs": 34710,
+  "timestampMs": 34590,
+  "confidence": null
+ },
+ {
+  "text": " over",
+  "startMs": 34710,
+  "endMs": 35050,
+  "timestampMs": 34880,
+  "confidence": null
+ },
+ {
+  "text": " two",
+  "startMs": 35050,
+  "endMs": 35340,
+  "timestampMs": 35195,
+  "confidence": null
+ },
+ {
+  "text": " thousand",
+  "startMs": 35340,
+  "endMs": 35630,
+  "timestampMs": 35485,
+  "confidence": null
+ },
+ {
+  "text": " seven",
+  "startMs": 35630,
+  "endMs": 35920,
+  "timestampMs": 35775,
+  "confidence": null
+ },
+ {
+  "text": " hundred",
+  "startMs": 35920,
+  "endMs": 36210,
+  "timestampMs": 36065,
+  "confidence": null
+ },
+ {
+  "text": " years.",
+  "startMs": 36210,
+  "endMs": 36810,
+  "timestampMs": 36510,
+  "confidence": null
+ },
+ {
+  "text": " You'd",
+  "startMs": 37450,
+  "endMs": 37730,
+  "timestampMs": 37590,
+  "confidence": null
+ },
+ {
+  "text": " be",
+  "startMs": 37730,
+  "endMs": 37850,
+  "timestampMs": 37790,
+  "confidence": null
+ },
+ {
+  "text": " dead",
+  "startMs": 37850,
+  "endMs": 38130,
+  "timestampMs": 37990,
+  "confidence": null
+ },
+ {
+  "text": " for",
+  "startMs": 38130,
+  "endMs": 38310,
+  "timestampMs": 38220,
+  "confidence": null
+ },
+ {
+  "text": " most",
+  "startMs": 38310,
+  "endMs": 38510,
+  "timestampMs": 38410,
+  "confidence": null
+ },
+ {
+  "text": " of",
+  "startMs": 38510,
+  "endMs": 38650,
+  "timestampMs": 38580,
+  "confidence": null
+ },
+ {
+  "text": " them.",
+  "startMs": 38650,
+  "endMs": 39070,
+  "timestampMs": 38860,
+  "confidence": null
+ },
+ {
+  "text": " Plot",
+  "startMs": 39370,
+  "endMs": 39470,
+  "timestampMs": 39420,
+  "confidence": null
+ },
+ {
+  "text": " twist:",
+  "startMs": 39470,
+  "endMs": 39770,
+  "timestampMs": 39620,
+  "confidence": null
+ },
+ {
+  "text": " you'll",
+  "startMs": 40350,
+  "endMs": 40470,
+  "timestampMs": 40410,
+  "confidence": null
+ },
+ {
+  "text": " never",
+  "startMs": 40470,
+  "endMs": 40630,
+  "timestampMs": 40550,
+  "confidence": null
+ },
+ {
+  "text": " finish.",
+  "startMs": 40630,
+  "endMs": 40990,
+  "timestampMs": 40810,
+  "confidence": null
+ },
+ {
+  "text": " At",
+  "startMs": 41610,
+  "endMs": 41830,
+  "timestampMs": 41720,
+  "confidence": null
+ },
+ {
+  "text": " four",
+  "startMs": 41830,
+  "endMs": 41980,
+  "timestampMs": 41905,
+  "confidence": null
+ },
+ {
+  "text": " percent",
+  "startMs": 41980,
+  "endMs": 42130,
+  "timestampMs": 42055,
+  "confidence": null
+ },
+ {
+  "text": " interest,",
+  "startMs": 42370,
+  "endMs": 42830,
+  "timestampMs": 42600,
+  "confidence": null
+ },
+ {
+  "text": " your",
+  "startMs": 43230,
+  "endMs": 43330,
+  "timestampMs": 43280,
+  "confidence": null
+ },
+ {
+  "text": " bank",
+  "startMs": 43330,
+  "endMs": 43550,
+  "timestampMs": 43440,
+  "confidence": null
+ },
+ {
+  "text": " pays",
+  "startMs": 43550,
+  "endMs": 43830,
+  "timestampMs": 43690,
+  "confidence": null
+ },
+ {
+  "text": " you",
+  "startMs": 43830,
+  "endMs": 44010,
+  "timestampMs": 43920,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 44010,
+  "endMs": 44160,
+  "timestampMs": 44085,
+  "confidence": null
+ },
+ {
+  "text": " hundred",
+  "startMs": 44160,
+  "endMs": 44310,
+  "timestampMs": 44235,
+  "confidence": null
+ },
+ {
+  "text": " and",
+  "startMs": 44310,
+  "endMs": 44460,
+  "timestampMs": 44385,
+  "confidence": null
+ },
+ {
+  "text": " nine",
+  "startMs": 44460,
+  "endMs": 44610,
+  "timestampMs": 44535,
+  "confidence": null
+ },
+ {
+  "text": " million",
+  "startMs": 44610,
+  "endMs": 44990,
+  "timestampMs": 44800,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 44990,
+  "endMs": 45290,
+  "timestampMs": 45140,
+  "confidence": null
+ },
+ {
+  "text": " day.",
+  "startMs": 45290,
+  "endMs": 45510,
+  "timestampMs": 45400,
+  "confidence": null
+ },
+ {
+  "text": " You",
+  "startMs": 46090,
+  "endMs": 46270,
+  "timestampMs": 46180,
+  "confidence": null
+ },
+ {
+  "text": " burn",
+  "startMs": 46270,
+  "endMs": 46770,
+  "timestampMs": 46520,
+  "confidence": null
+ },
+ {
+  "text": " one",
+  "startMs": 46770,
+  "endMs": 47230,
+  "timestampMs": 47000,
+  "confidence": null
+ },
+ {
+  "text": " million.",
+  "startMs": 47230,
+  "endMs": 47630,
+  "timestampMs": 47430,
+  "confidence": null
+ },
+ {
+  "text": " You",
+  "startMs": 48290,
+  "endMs": 48530,
+  "timestampMs": 48410,
+  "confidence": null
+ },
+ {
+  "text": " earn",
+  "startMs": 48530,
+  "endMs": 48970,
+  "timestampMs": 48750,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 48970,
+  "endMs": 49155,
+  "timestampMs": 49062,
+  "confidence": null
+ },
+ {
+  "text": " hundred",
+  "startMs": 49155,
+  "endMs": 49340,
+  "timestampMs": 49248,
+  "confidence": null
+ },
+ {
+  "text": " and",
+  "startMs": 49340,
+  "endMs": 49525,
+  "timestampMs": 49432,
+  "confidence": null
+ },
+ {
+  "text": " nine.",
+  "startMs": 49525,
+  "endMs": 49710,
+  "timestampMs": 49618,
+  "confidence": null
+ },
+ {
+  "text": " The",
+  "startMs": 50590,
+  "endMs": 50870,
+  "timestampMs": 50730,
+  "confidence": null
+ },
+ {
+  "text": " bar",
+  "startMs": 50870,
+  "endMs": 51130,
+  "timestampMs": 51000,
+  "confidence": null
+ },
+ {
+  "text": " goes",
+  "startMs": 51130,
+  "endMs": 51410,
+  "timestampMs": 51270,
+  "confidence": null
+ },
+ {
+  "text": " backwards.",
+  "startMs": 51410,
+  "endMs": 51910,
+  "timestampMs": 51660,
+  "confidence": null
+ },
+ {
+  "text": " Bro,",
+  "startMs": 52590,
+  "endMs": 52830,
+  "timestampMs": 52710,
+  "confidence": null
+ },
+ {
+  "text": " you're",
+  "startMs": 53370,
+  "endMs": 53710,
+  "timestampMs": 53540,
+  "confidence": null
+ },
+ {
+  "text": " cooked.",
+  "startMs": 53710,
+  "endMs": 54030,
+  "timestampMs": 53870,
+  "confidence": null
+ },
+ {
+  "text": " You'll",
+  "startMs": 54810,
+  "endMs": 54970,
+  "timestampMs": 54890,
+  "confidence": null
+ },
+ {
+  "text": " die",
+  "startMs": 54970,
+  "endMs": 55150,
+  "timestampMs": 55060,
+  "confidence": null
+ },
+ {
+  "text": " richer",
+  "startMs": 55150,
+  "endMs": 55410,
+  "timestampMs": 55280,
+  "confidence": null
+ },
+ {
+  "text": " than",
+  "startMs": 55410,
+  "endMs": 55650,
+  "timestampMs": 55530,
+  "confidence": null
+ },
+ {
+  "text": " the",
+  "startMs": 55650,
+  "endMs": 55950,
+  "timestampMs": 55800,
+  "confidence": null
+ },
+ {
+  "text": " day",
+  "startMs": 55950,
+  "endMs": 56030,
+  "timestampMs": 55990,
+  "confidence": null
+ },
+ {
+  "text": " you",
+  "startMs": 55950,
+  "endMs": 56090,
+  "timestampMs": 56020,
+  "confidence": null
+ },
+ {
+  "text": " got",
+  "startMs": 56090,
+  "endMs": 56330,
+  "timestampMs": 56210,
+  "confidence": null
+ },
+ {
+  "text": " it.",
+  "startMs": 56330,
+  "endMs": 56610,
+  "timestampMs": 56470,
+  "confidence": null
+ },
+ {
+  "text": " That's",
+  "startMs": 57010,
+  "endMs": 57110,
+  "timestampMs": 57060,
+  "confidence": null
+ },
+ {
+  "text": " not",
+  "startMs": 57110,
+  "endMs": 57250,
+  "timestampMs": 57180,
+  "confidence": null
+ },
+ {
+  "text": " wealth.",
+  "startMs": 57250,
+  "endMs": 57610,
+  "timestampMs": 57430,
+  "confidence": null
+ },
+ {
+  "text": " That's",
+  "startMs": 58500,
+  "endMs": 58680,
+  "timestampMs": 58590,
+  "confidence": null
+ },
+ {
+  "text": " a",
+  "startMs": 58680,
+  "endMs": 58780,
+  "timestampMs": 58730,
+  "confidence": null
+ },
+ {
+  "text": " life",
+  "startMs": 58780,
+  "endMs": 58960,
+  "timestampMs": 58870,
+  "confidence": null
+ },
+ {
+  "text": " sentence.",
+  "startMs": 58960,
+  "endMs": 59400,
+  "timestampMs": 59180,
+  "confidence": null
+ },
+ {
+  "text": " Could",
+  "startMs": 60140,
+  "endMs": 60380,
+  "timestampMs": 60260,
+  "confidence": null
+ },
+ {
+  "text": " you",
+  "startMs": 60380,
+  "endMs": 60520,
+  "timestampMs": 60450,
+  "confidence": null
+ },
+ {
+  "text": " spend",
+  "startMs": 60520,
+  "endMs": 60760,
+  "timestampMs": 60640,
+  "confidence": null
+ },
+ {
+  "text": " it?",
+  "startMs": 60760,
+  "endMs": 60940,
+  "timestampMs": 60850,
+  "confidence": null
+ }
+]

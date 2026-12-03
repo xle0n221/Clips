@@ -667,7 +667,7 @@ def gen_drill(mix, s, key, prog, rng, kit):
     motif = [(steps[i], scale[int(rng.integers(0, len(scale)))]) for i in range(len(steps))]
     motif[0] = (0, 7)
     motif[6] = (16, 8)
-    bass_deg = [0, 8, 5, 7]  # Cm – Ab – Fm – G
+    bass_deg = list(plan.get("bass", [0, 8, 5, 7]))  # Standard Cm – Ab – Fm – G; `plan.bass` = eigene Stufen (Trillion)
     hat_pat = [0, 2, 4, 5, 6, 8, 10, 12, 13, 14]
     in_ = lambda t, ab: ab[0] <= t < ab[1]
     nb = int(np.ceil(mix.n / SR / bar_len)) + 1
@@ -781,10 +781,13 @@ def describe(mood: str, seed: int, bpm: float | None = None) -> dict:
 
 
 def render(seconds: float, mood: str, bpm: float | None = None, seed: int = 0, sparse_until: float = 0.0,
-           plan: dict | None = None) -> np.ndarray:
+           plan: dict | None = None, key: int | None = None) -> np.ndarray:
     d = describe(mood, seed, bpm)
     mood, rng = d["mood"], d["_rng"]
-    print(f"Musik: {mood}, {d['bpm']} BPM, {d['key']}, {d['chords']} (Seed {seed})")
+    if key is not None:  # Tonart erzwingen (Trillion 03.12.2026: Drill sonst immer c-Moll wie TRX → „nie dieselbe Musik“)
+        names = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"]
+        d["_key"], d["key"] = key % 12, names[key % 12] + " minor"
+    print(f"Musik: {mood}, {d['bpm']} BPM, {d['key']}, {d['chords'] if key is None else 'Bass ' + str((plan or {}).get('bass', 'Standard'))} (Seed {seed})")
     song = Song(seconds, d["bpm"])
     song.sparse = sparse_until
     song.plan = dict(plan or {})
