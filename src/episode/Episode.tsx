@@ -274,6 +274,8 @@ export const Episode: React.FC<Props> = ({ episode, timeline: rawTimeline, capti
         />
       ) : null}
 
+      {cfg?.overlay && frame < endCardFrom ? <cfg.overlay timeline={timeline} captions={captions} /> : null}
+
       {frame < coverClear(timeline.cover) ? null : stickers.map((c, i) => {
         // Dauer eines Stickers j (und ob er wegen `stickerStack` trotz Folge-Sticker stehen bleibt)
         const durOf = (j: number) => {

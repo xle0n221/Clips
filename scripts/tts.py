@@ -47,6 +47,9 @@ def resolve_voice(name_or_id: str) -> str:
         return VOICE_NAMES[key.lower()]
     if KOKORO_ID.match(key):
         return key
+    # Chatterbox-Klangvorlage ohne Kokoro-Gegenstück (z. B. "tay", Nutzer 03.12.2026: „Nimm tays stimme“)
+    if (ROOT / "assets" / "stimmvorlagen" / f"{key}.wav").exists():
+        return key
     raise ValueError(f"Unbekannte Stimme {name_or_id!r}. Erlaubt: " + ", ".join(f"{v['name']} ({v['id']})" for v in VOICE_INFO["voices"]))
 
 

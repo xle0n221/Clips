@@ -1,0 +1,471 @@
+{
+ "id": "trillion",
+ "title": "Could You Spend a Trillion Dollars?",
+ "engine": "chatterbox",
+ "voice": "tay",
+ "voicePreset": "witzig",
+ "years": [],
+ "say": {},
+ "captionStyle": "phrase-yellow",
+ "speed": 1.0,
+ "pauseMs": 480,
+ "sceneGapMs": 300,
+ "narrator": {
+  "max_speed": 1.0,
+  "piece_extra_ms": 60,
+  "scene_gap_ms": 300,
+  "qc_tries": 4,
+  "comma_whisper": true,
+  "end_soft_ms": 80,
+  "room_tone_db": -72,
+  "end_win_s": 0.6,
+  "qc_words": true
+ },
+ "lengthSec": 66,
+ "cover": {
+  "text": "CAN YOU SPEND $1 TRILLION?",
+  "frames": 15
+ },
+ "endCard": {
+  "handle": "KnowToon",
+  "title": "Could you spend it?",
+  "cta": "Comment.",
+  "seconds": 2,
+  "accent": "#19E57A"
+ },
+ "sources": "docs/quellen-trillion.md (alle Zahlen selbst gerechnet, Herleitung + Quellen; Paket docs/paket-trillion.md Abschnitt 3). Zinssatz 4 % = Annahme ('at four percent'), Preise = runde Beispielwerte.",
+ "pointe": "Du sollst eine Billion ausgeben. Jeder Kauf (Supersportwagen, tausend davon, Villa, Yacht) bewegt den Balken 'SPENT' kaum (0,1 %). Also verbrennen: eine Million pro Tag = über 2.700 Jahre (als Skelett wirfst du weiter). Twist bei ~72 %: Bei 4 % Zinsen zahlt die Bank 109 Mio pro Tag – der Balken läuft RÜCKWÄRTS, du stirbst reicher als am ersten Tag. 'That's not wealth. That's a life sentence.' Loop: 'Could you spend it?' → zurück zu Bild 1.",
+ "originality": "Eigene Rechnung und eigenes Konzept (Ausgeben ist bei Zinsen unmöglich – nicht nur Größenvergleich); eigene Klotzfigur 'YOU', erfundene Sets, keine Marken (Autos ohne Logo), keine fremden Figuren, eigene Musik.",
+ "music": {
+  "mood": "drill",
+  "bpm": 142,
+  "why": "Geld/Gier → dunkler Drill-/Trap-Beat in Moll (Paket Abschnitt 6: dunkel-treibend, 808 + Hi-Hats); eigenes Preset scripts/music.py 'drill', Seed = Episoden-ID (andere Tonart/Akkorde/Motiv als TRX). Drops: Hook, Montage voll, Twist-Drop nach 0,25 s Luft. Sound-Trends Dez. 2026: Ich kann das nicht bestätigen (keine belegten Daten)."
+ },
+ "narratorMood": {
+  "mood": "trocken-deadpan, tief und ruhig (TAY-Klang), schadenfroh beim Kaufen, ab dem Twist kälter und leiser; Slang eines 25-Jährigen sparsam (grand, bro, cooked)",
+  "why": "Nutzer 03.12.2026: 'Nimm tays stimme' → TAY-Klang als Chatterbox-Vorlage (assets/stimmvorlagen/tay.wav aus der freigegebenen TRX-Aufnahme), weil das ElevenLabs-Guthaben leer ist (44 von 10.000 Zeichen, Reset 29.12.2026). Geld-Satire mit dunkler Wende → voicePreset witzig, Twist ernst."
+ },
+ "style": {
+  "look": "3d",
+  "why": "Größenordnungen (tausend Autos, Yacht, Geldberg, Tresor) wirken nur räumlich, die Figur winzig davor; der Balken 'SPENT' braucht eine flache 2D-Ebene darüber (Paket Abschnitt 5).",
+  "characters": "YOU: Klotzfigur, 25, schwarzer Hoodie mit grünem Dollar-Logo, weiße Sneaker, große Augen mit Pupillen, Augenbrauen; wird alt (graue Haare, Bart) und dann Skelett. Keine weiteren Figuren."
+ },
+ "hookQuestion": {
+  "text": "Can you spend a trillion dollars?",
+  "shownBy": "Bild 1: Handy-Bildschirm '+$1,000,000,000,000', Geld explodiert aus dem Handy, YOU mit offenem Mund; HUD 'SPENT 0.0000 %' ab 0,5 s",
+  "answer": "Nein – bei 4 % Zinsen wächst das Geld schneller, als du es verbrennen kannst (twist, ~72 %)."
+ },
+ "finalImage": {
+  "image": "YOU hinter Gitterstäben aus Goldbarren ('life sentence'), Blick in die Kamera: 'Could you spend it?' – Loop zum Handy aus Bild 1",
+  "plant": "hook (Handy) + HUD-Balken durchgehend",
+  "payoff": "outro"
+ },
+ "soundBed": {
+  "why": "Kassen-'ka-ching' bei jedem Kauf, Basstreffer am Hook und am Twist, Ofen-Rauschen beim Verbrennen, Platten-Kratzer am Twist, jeder Schnitt mit eigenem Whoosh (Lesson tausch).",
+  "room": {
+   "db": -52,
+   "rain_db": -90
+  },
+  "reveals": [
+   {
+    "scene": "hook",
+    "word": "trillion"
+   },
+   {
+    "scene": "twist",
+    "word": "never"
+   }
+  ],
+  "revealSound": {
+   "sound": "pro_impact/deep",
+   "db": -1
+  },
+  "tailMs": 1500,
+  "fx": []
+ },
+ "scenes": [
+  {
+   "id": "hook",
+   "section": "setup",
+   "delivery": "punch",
+   "emotion": {
+    "exag": 0.55,
+    "cfg": 1.0,
+    "temp": 0.78,
+    "speed": 1.0,
+    "gap_ms": 480,
+    "comma_ms": 190,
+    "end_db": 4.5,
+    "gain_db": 0.0
+   },
+   "text": "A *trillion* dollars just hit your account. One rule: spend every cent. Easy, right?",
+   "visual": "SHOT 1 (Cover 0–0,5 s, dann ohne Schnitt): Handy-Bildschirm füllt das Bild, Benachrichtigung '+$1,000,000,000,000', Geldscheine schießen aus dem Display; SHOT 2 ('One'): YOU vor dem riesigen Handy, Mund offen, Augen-Pop; SHOT 3 ('Easy'): YOU grinst, knackt mit den Fingern, Geldregen",
+   "sources": [
+    "Szenario (Gedankenexperiment), keine Tatsachenbehauptung."
+   ],
+   "cues": [
+    {
+     "word": "One",
+     "beat": "rule"
+    },
+    {
+     "word": "Easy",
+     "beat": "easy"
+    }
+   ],
+   "captions": [
+    "A trillion dollars",
+    "just hit your account.",
+    "One rule:",
+    "spend every cent.",
+    "Easy, right?"
+   ]
+  },
+  {
+   "id": "car",
+   "section": "spend",
+   "delivery": "normal",
+   "emotion": {
+    "exag": 0.5,
+    "cfg": 1.0,
+    "temp": 0.78,
+    "speed": 1.0,
+    "gap_ms": 480,
+    "comma_ms": 190,
+    "end_db": 4.5,
+    "gain_db": -0.5
+   },
+   "text": "Supercar. Four hundred grand. Watch the bar. | Zero point zero zero zero zero four percent.",
+   "visual": "SHOT 1: Supersportwagen (ohne Logo) fährt auf die Drehbühne, YOU knallt einen Geldstapel auf die Motorhaube (ka-ching); SHOT 2 ('Watch'): YOU schaut nach oben zum Balken; SHOT 3 ('Zero'): Nahaufnahme YOU, ein Auge zuckt, Balken rührt sich nicht",
+   "sources": [
+    "400.000 $ = runder Beispielpreis; 4e5 / 1e12 = 4e-7 = 0,00004 % (docs/quellen-trillion.md)."
+   ],
+   "cues": [
+    {
+     "word": "Watch",
+     "beat": "watch"
+    },
+    {
+     "word": "Zero",
+     "beat": "zero"
+    }
+   ],
+   "captions": [
+    "Supercar.",
+    "Four hundred grand.",
+    "Watch the bar.",
+    "Zero point zero zero",
+    "zero zero four percent."
+   ]
+  },
+  {
+   "id": "more",
+   "section": "spend",
+   "delivery": "normal",
+   "emotion": {
+    "exag": 0.55,
+    "cfg": 1.0,
+    "temp": 0.78,
+    "speed": 1.0,
+    "gap_ms": 480,
+    "comma_ms": 190,
+    "end_db": 4.5,
+    "gain_db": 0.0
+   },
+   "text": "Buy a thousand of them. The bar didn't even *blink*.",
+   "visual": "SHOT 1: Luftaufnahme, Kamera steigt über einen Parkplatz mit 1.000 gleichen Supersportwagen, YOU winzig in der Mitte; SHOT 2 ('The'): YOU blinzelt ungläubig nach oben, Balken bleibt",
+   "sources": [
+    "1.001 × 400.000 $ = 400,4 Mio $ = 0,04 % (docs/quellen-trillion.md)."
+   ],
+   "cues": [
+    {
+     "word": "The",
+     "beat": "bar"
+    }
+   ],
+   "captions": [
+    "Buy a thousand",
+    "of them.",
+    "The bar didn't",
+    "even blink."
+   ]
+  },
+  {
+   "id": "mansion",
+   "section": "spend",
+   "delivery": "hype",
+   "emotion": {
+    "exag": 0.6,
+    "cfg": 1.0,
+    "temp": 0.78,
+    "speed": 1.0,
+    "gap_ms": 480,
+    "comma_ms": 190,
+    "end_db": 4.5,
+    "gain_db": 0.5
+   },
+   "text": "A hundred million dollar mansion. A half billion dollar yacht.",
+   "visual": "SHOT 1: Villa auf dem Hügel bei Nacht, Pool leuchtet, YOU springt mit Arschbombe; SHOT 2 ('half'): Superyacht im Sonnenuntergang, YOU auf dem Bug, Arme ausgebreitet",
+   "sources": [
+    "100 Mio $ / 500 Mio $ = runde Beispielwerte; Summe mit den Autos 1,0004 Mrd $ = 0,1 % (docs/quellen-trillion.md)."
+   ],
+   "cues": [
+    {
+     "word": "half",
+     "beat": "yacht"
+    }
+   ],
+   "captions": [
+    "A hundred million dollar",
+    "mansion.",
+    "A half billion dollar",
+    "yacht."
+   ]
+  },
+  {
+   "id": "check",
+   "section": "spend",
+   "delivery": "punch",
+   "emotion": {
+    "exag": 0.5,
+    "cfg": 1.0,
+    "temp": 0.78,
+    "speed": 1.0,
+    "gap_ms": 480,
+    "comma_ms": 190,
+    "end_db": 4.5,
+    "gain_db": -0.5
+   },
+   "text": "Add it all up. Zero point one percent. You're not even *trying*.",
+   "visual": "SHOT 1: riesiger Kassenbon rollt von oben bis auf den Boden, YOU darunter; SHOT 2 ('Zero'): YOU starrt nach oben zum Balken, Schweißtropfen; SHOT 3 ('You're'): YOU zuckt verlegen mit den Schultern",
+   "sources": [
+    "Summe 1.000.400.000 $ / 1e12 = 0,10004 % ≈ 0,1 % (docs/quellen-trillion.md)."
+   ],
+   "cues": [
+    {
+     "word": "Zero",
+     "beat": "zero"
+    },
+    {
+     "word": "You're",
+     "beat": "trying"
+    }
+   ],
+   "captions": [
+    "Add it all up.",
+    "Zero point one percent.",
+    "You're not",
+    "even trying."
+   ]
+  },
+  {
+   "id": "throw",
+   "section": "burn",
+   "delivery": "normal",
+   "pauseBeforeMs": 3600,
+   "emotion": {
+    "exag": 0.5,
+    "cfg": 1.0,
+    "temp": 0.78,
+    "speed": 1.0,
+    "gap_ms": 480,
+    "comma_ms": 190,
+    "end_db": 4.5,
+    "gain_db": 0.0
+   },
+   "text": "Fine. Stop shopping. Just *burn* it. A million dollars a day, every single day.",
+   "visual": "MONTAGE davor (3,6 s, ohne Sprache, Schnitt ~0,45 s): Privatjet, goldene Toilette, Diamant, Rakete, Insel, eigene Statue, Geld-Badewanne, Panzer – Balken kriecht; SHOT 1 ('Fine'): YOU wirft die Einkaufstüten weg; SHOT 2 ('Just'): YOU schaufelt Geld in einen glühenden Ofen; SHOT 3 ('A'): Tag/Nacht wechseln im Zeitraffer, Kalender blättert",
+   "sources": [
+    "1e12 / 1e6 $ pro Tag = 1e6 Tage (docs/quellen-trillion.md)."
+   ],
+   "cues": [
+    {
+     "word": "Just",
+     "beat": "burn"
+    },
+    {
+     "word": "A",
+     "beat": "day"
+    }
+   ],
+   "captions": [
+    "Fine.",
+    "Stop shopping.",
+    "Just burn it.",
+    "A million dollars a day,",
+    "every single day."
+   ]
+  },
+  {
+   "id": "years",
+   "section": "burn",
+   "delivery": "calm",
+   "emotion": {
+    "exag": 0.45,
+    "cfg": 1.0,
+    "temp": 0.75,
+    "speed": 1.0,
+    "gap_ms": 520,
+    "comma_ms": 200,
+    "end_db": 4.5,
+    "gain_db": -0.5
+   },
+   "text": "That takes over two thousand seven hundred years. | You'd be *dead* for most of them.",
+   "visual": "SHOT 1: Zeitraffer am Ofen, YOU wird grau, Bart wächst, Kalender fliegen; SHOT 2 ('You'd'): YOU ist ein Skelett und schaufelt weiter Geld in den Ofen (Spinnweben)",
+   "sources": [
+    "1e6 Tage / 365,2425 = 2.737,9 Jahre; mit dem Restguthaben nach den Käufen ≥ 2.732 Jahre → 'over two thousand seven hundred' (docs/quellen-trillion.md)."
+   ],
+   "cues": [
+    {
+     "word": "You'd",
+     "beat": "dead"
+    }
+   ],
+   "captions": [
+    "That takes over",
+    "two thousand",
+    "seven hundred years.",
+    "You'd be dead",
+    "for most of them."
+   ]
+  },
+  {
+   "id": "twist",
+   "section": "twist",
+   "delivery": "tense",
+   "emotion": {
+    "exag": 0.45,
+    "cfg": 1.0,
+    "temp": 0.75,
+    "speed": 1.0,
+    "gap_ms": 540,
+    "comma_ms": 210,
+    "end_db": 4.5,
+    "gain_db": 0.0
+   },
+   "text": "Plot twist: you'll *never* finish. At four percent interest, your bank pays you a hundred and nine million a day.",
+   "visual": "SHOT 1 ('Plot'): Platten-Kratzer, Standbild, alles wird rot, Skelett erstarrt mitten im Wurf; SHOT 2 ('At'): Bank-Tresor, aus einem riesigen Rohr strömt Geld herein, Anzeige '+$109M / DAY'",
+   "sources": [
+    "Annahme 4 % p. a. (gesprochen als Bedingung): 1e12 × 0,04 / 365,2425 = 109,5 Mio $/Tag; mit Restguthaben 998–999 Mrd: 109,3–109,4 Mio → 'a hundred nine million' (docs/quellen-trillion.md)."
+   ],
+   "cues": [
+    {
+     "word": "At",
+     "beat": "vault"
+    }
+   ],
+   "captions": [
+    "Plot twist:",
+    "you'll never finish.",
+    "At four percent interest,",
+    "your bank pays you",
+    "a hundred and nine million",
+    "a day."
+   ]
+  },
+  {
+   "id": "reverse",
+   "section": "twist",
+   "delivery": "tense",
+   "emotion": {
+    "exag": 0.5,
+    "cfg": 1.0,
+    "temp": 0.75,
+    "speed": 1.0,
+    "gap_ms": 520,
+    "comma_ms": 200,
+    "end_db": 4.5,
+    "gain_db": 0.0
+   },
+   "text": "You burn one million. You earn a hundred and nine. The bar goes *backwards*.",
+   "visual": "SHOT 1: ein kleiner Bündel fällt in den Ofen; SHOT 2 ('You' 2): Geldlawine aus dem Tresor begräbt den Ofen; SHOT 3 ('The'): YOU schaut nach oben, der Balken läuft rückwärts, Zähler steigt",
+   "sources": [
+    "Netto +108 Mio $/Tag bei 1 Mio Ausgaben (docs/quellen-trillion.md)."
+   ],
+   "cues": [
+    {
+     "word": "earn",
+     "beat": "earn"
+    },
+    {
+     "word": "The",
+     "beat": "back"
+    }
+   ],
+   "captions": [
+    "You burn",
+    "one million.",
+    "You earn",
+    "a hundred and nine.",
+    "The bar goes",
+    "backwards."
+   ]
+  },
+  {
+   "id": "trap",
+   "section": "twist",
+   "delivery": "calm",
+   "emotion": {
+    "exag": 0.45,
+    "cfg": 1.0,
+    "temp": 0.75,
+    "speed": 1.0,
+    "gap_ms": 540,
+    "comma_ms": 200,
+    "end_db": 4.5,
+    "gain_db": -1.0
+   },
+   "text": "Bro, you're *cooked*. You'll die richer than the day you got it.",
+   "visual": "SHOT 1: Friedhof bei Nacht, Grabstein mit Dollarzeichen, Geld quillt aus der Erde; SHOT 2 ('You'll'): Zähler über dem Grab steigt weiter",
+   "sources": [
+    "Folgt aus Zins > Ausgaben unter der genannten Bedingung (1 Mio/Tag, 4 %)."
+   ],
+   "cues": [
+    {
+     "word": "You'll",
+     "beat": "grave"
+    }
+   ],
+   "captions": [
+    "Bro,",
+    "you're cooked.",
+    "You'll die richer",
+    "than the day",
+    "you got it."
+   ]
+  },
+  {
+   "id": "outro",
+   "section": "outro",
+   "delivery": "punch",
+   "emotion": {
+    "exag": 0.5,
+    "cfg": 1.0,
+    "temp": 0.75,
+    "speed": 1.0,
+    "gap_ms": 520,
+    "comma_ms": 200,
+    "end_db": 4.5,
+    "gain_db": 0.0
+   },
+   "text": "That's not wealth. That's a life *sentence*. | Could you spend it?",
+   "visual": "SHOT 1: YOU hinter Gitterstäben aus Goldbarren, Hände an den Stäben; SHOT 2 ('Could'): YOU schaut in die Kamera, Handy aus Bild 1 leuchtet auf (Loop)",
+   "sources": [
+    "Pointe, keine Tatsachenbehauptung."
+   ],
+   "cues": [
+    {
+     "word": "Could",
+     "beat": "could"
+    }
+   ],
+   "captions": [
+    "That's not wealth.",
+    "That's a life sentence.",
+    "Could you",
+    "spend it?"
+   ]
+  }
+ ],
+ "note": "v1 (03.12.2026). Grundlage docs/paket-trillion.md (Drehbuch 156 W) mit Änderungen: (1) 'Rome wasn't built yet' gestrichen – falsch: 2.738 Jahre vor 2026 ≈ 712 v. Chr., überlieferte Gründung Roms 753 v. Chr.; ersetzt durch 'You'd be dead for most of them.' (2) 'Buy the factory' und 'Your own island' gestrichen – ohne Preis wäre die Summe '0,1 %' nicht prüfbar. (3) 'You can't spend it' → 'Bro, you're cooked' (stimmt nur unter der Bedingung 1 Mio/Tag). (4) Hook 'One rule: spend every cent.' statt 'Spend every cent, and it's yours.' (klarer). 145 Wörter. Stimme: Nutzer 03.12.2026 'Nimm tays stimme'. | v1.1 (03.12.2026): Aussprache-Prüfung ohne Ziffern (qc_words) nach Fund 'zero point zero zero zero four' (eine Null fehlte); Satzende-Absenkung 7 → 4,5 dB (letztes Wort wurde überhört: 'trying' → 'try it'); 'a hundred and nine' wie gesprochen."
+}

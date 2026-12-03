@@ -159,6 +159,19 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={calculateEpisodeMetadata}
       />
 
+      {/* „Could You Spend a Trillion Dollars?“ (KnowToon, 03.12.2026): 3D + HUD-Balken „SPENT“ (scenes/trillion*.tsx) */}
+      <Composition
+        id="Trillion"
+        component={Episode}
+        width={1080}
+        height={1920}
+        fps={EPISODE_FPS}
+        durationInFrames={EPISODE_FPS * 70}
+        schema={episodeSchema}
+        defaultProps={{ episode: "trillion" }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+
       {/* „In This City, You Pay With Time“ (KnowToon): Cinematic 3D, eigene Klotzfiguren (scenes/zeitwelt*.tsx) */}
       <Composition
         id="ZeitWelt"

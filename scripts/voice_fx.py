@@ -91,6 +91,9 @@ NARRATOR = {
     "comma_whisper": False,  # Komma/Doppelpunkt-Pause an der Whisper-Wortgrenze einfügen, auch ohne Stille in der Aufnahme
     "room_tone_db": None,    # leiser rosa Raumton über die ganze Stimme (dBFS RMS, z. B. −72), statt digitaler Null
     "end_soft_ms": 0,        # weicher Ausklang: letzte N ms vor dem Sprachende (Pegel < Satzpegel −30 dB) auf −24 dB rampen
+    # Ab 03.12.2026 (Trillion): Aussprache-Prüfung ohne Ziffern – Whisper muss Zahlen als Wörter schreiben (Ziffern-Tokens
+    # unterdrückt). Sonst „verbessert“ Whisper fehlende Wörter in Zahlenketten („zero zero zero four“ → „0.00004%“).
+    "qc_words": False,
 }
 EMOTIONS["angry"] = EMOTIONS["indignant"]
 EMOTIONS["dramatic"] = EMOTIONS["tense"]

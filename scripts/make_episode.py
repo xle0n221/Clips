@@ -270,6 +270,7 @@ def hard_edge(y: np.ndarray) -> bool:
 
 
 _WHISPER = None
+_NUMTOK = None  # Ziffern-Tokens für die Aussprache-Prüfung ohne Ziffern (NARRATOR.qc_words)
 
 
 def spoken_tokens(text: str, ep: dict) -> list[str]:
@@ -281,8 +282,8 @@ def spoken_tokens(text: str, ep: dict) -> list[str]:
 
 def qc_score(path: Path, tts_text: str, ep: dict, cache: dict) -> int:
     """Aussprache-Prüfung eines Satzes: fehlende + zusätzliche Wörter laut faster-whisper small.en (0 = alles erkannt)."""
-    global _WHISPER
-    key = path.name
+    global _WHISPER, _NUMTOK
+    key = path.name + (":w" if NARRATOR.get("qc_words") else "")
     if key in cache:
         return cache[key]
     import soundfile as sf
@@ -297,7 +298,13 @@ def qc_score(path: Path, tts_text: str, ep: dict, cache: dict) -> int:
     y = sf.read(str(path), dtype="float32")[0]
     t16 = np.arange(0, len(y) / SAMPLE_RATE, 1 / 16000)
     y16 = np.interp(t16, np.arange(len(y)) / SAMPLE_RATE, np.convolve(y, np.ones(3) / 3, mode="same")).astype(np.float32)
-    segs, _ = _WHISPER.transcribe(y16, language="en", beam_size=5)
+    kw = {}
+    if NARRATOR.get("qc_words"):  # Zahlen müssen als Wörter erkannt werden (fehlende „zero“ fallen sonst nicht auf)
+        if _NUMTOK is None:
+            tok = _WHISPER.hf_tokenizer
+            _NUMTOK = [-1] + [i for i in range(tok.get_vocab_size()) if any(ch.isdigit() or ch == "%" for ch in (tok.id_to_token(i) or ""))]
+        kw["suppress_tokens"] = _NUMTOK
+    segs, _ = _WHISPER.transcribe(y16, language="en", beam_size=5, **kw)
     heard = "".join(s.text for s in segs)
     a, b = spoken_tokens(tts_text, ep), spoken_tokens(heard, ep)
     m = sum(x.size for x in difflib.SequenceMatcher(a=a, b=b, autojunk=False).get_matching_blocks())
