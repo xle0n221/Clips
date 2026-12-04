@@ -586,7 +586,7 @@ export const Years: React.FC = () => {
 /* ------------------------------------------------------------------ */
 export const Twist: React.FC = () => {
   const { frame, duration, W } = useWords();
-  const c = [W("At", 0.4)];
+  const c = [W("At", 0.4), W("hundred", 0.72)];
   const { i, f, len } = shots(frame, c, duration);
   if (i === 0) {
     const frozen = 14; // Standbild: alles steht
@@ -610,7 +610,11 @@ export const Twist: React.FC = () => {
       <ambientLight intensity={0.55} />
       <directionalLight position={[4, 8, 10]} color="#FFD9D0" intensity={2.0} />
       <directionalLight position={[-6, 6, 2]} color={M.red} intensity={2.2} />
-      <S f={f} len={len} a={frameOn([0, 4.5, -4], 15, 0.52, 0.5, [0.2, 0.12, 1])} b={frameOn([0, 4.2, -4], 12.5, 0.52, 0.5, [0.15, 0.1, 1])} />
+      {i === 1 ? (
+        <S f={f} len={len} a={frameOn([0, 4.5, -4], 15, 0.52, 0.5, [0.2, 0.12, 1])} b={frameOn([0, 4.2, -4], 12.5, 0.52, 0.5, [0.15, 0.1, 1])} />
+      ) : (
+        <S f={f} len={len} a={frameOn([0, 3.6, -4], 8.5, 0.5, 0.5, [0.45, -0.22, 1])} b={frameOn([0, 3.8, -4], 7.4, 0.5, 0.5, [0.5, -0.25, 1])} shake={0.03} />
+      )}
     </>
   );
 };
@@ -686,9 +690,9 @@ const GraveWorld: React.FC<{ readonly frame: number; readonly grow: number }> = 
     </mesh>
     <CashPile at={[0, 0.2, 1.3]} r={1.6} h={1.6} count={150} seed={51} grow={grow} />
     <Bills t={frame} center={[0, 0.4, 1.3]} mode="burst" dir={[0, 1.6, 0.25]} count={120} speed={0.9} seed={53} />
-    <ambientLight intensity={0.25} />
-    <directionalLight position={[-6, 8, -6]} color={M.red} intensity={2.2} />
-    <directionalLight position={[3, 4, 10]} color="#FFD9D0" intensity={1.1} />
+    <ambientLight intensity={0.4} />
+    <directionalLight position={[-6, 8, -6]} color={M.red} intensity={2.6} />
+    <directionalLight position={[3, 4, 10]} color="#FFD9D0" intensity={1.6} />
   </>
 );
 
@@ -880,6 +884,8 @@ const pct = (p: number) => {
   return (p < 0 ? "−" : "") + s + "%";
 };
 const ACC = { green: M.green, gold: M.gold, fire: "#FF8A2A", red: M.red } as const;
+/** Große Zahlen-Einblendungen (×1,000 / 2,700+ YEARS / +$109M) – aus: sie wiederholten nur den Untertitel (3 Text-Ebenen). */
+const SHOW_BIG = false;
 
 export const TrillionHud: React.FC<{ readonly timeline: Timeline; readonly captions: readonly Caption[] }> = ({ timeline, captions }) => {
   const frame = useCurrentFrame();
@@ -926,7 +932,7 @@ export const TrillionHud: React.FC<{ readonly timeline: Timeline; readonly capti
           <span style={{ fontSize: 42, fontVariantNumeric: "tabular-nums", color: s.balance > T ? M.red : "#FFFFFF" }}>{money(Math.max(0, s.balance))}</span>
         </div>
       </div>
-      {s.big ? (
+      {SHOW_BIG && s.big ? (
         <div
           style={{
             position: "absolute",

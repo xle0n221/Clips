@@ -33,7 +33,7 @@ CUTS = {
     "check": [("Zero", 0.3, 1), ("Rookie", 0.62, 1)],
     "throw": [("Just", 0.3, 1), ("A", 0.55, 1)],
     "years": [("You'd", 0.55, 1)],
-    "twist": [("At", 0.4, 1)],
+    "twist": [("At", 0.4, 1), ("hundred", 0.72, 1)],
     "reverse": [("earn", 0.38, 1), ("The", 0.68, 1)],
     "trap": [("You'll", 0.4, 1)],
     "outro": [("Could", 0.6, 1)],
@@ -147,6 +147,8 @@ def main() -> None:
     plan = {"drops": [0.0, m0, t_never], "full": (m0, m1), "bass": [0, 10, 8, 7]}
     mus = music.render(total, "drill", 140, seed=music.seed_from("trillion"), plan=plan, key=5)
     mus = np.interp(np.arange(n) / SR, np.arange(len(mus)) / music.SR, mus, right=0.0)
+    # Tiefbass anheben (earshot critique v1: Sub 20–60 Hz −19,4 dB, Profi-Spanne −17,7 … −2,6 dB): Low-Shelf +7 dB unter ~70 Hz
+    mus = _filt(mus, lambda f: 1 + (10 ** (7 / 20) - 1) / (1 + (f / 70.0) ** 4))
     gdb = np.full(n, -13.0)
     gdb[: int(0.9 * SR)] = -4.0  # Kalt-Start-Drop hörbar unter dem ersten Wort
     gdb[int((m0 - 0.1) * SR):int(m1 * SR)] = 0.0
@@ -158,11 +160,17 @@ def main() -> None:
     g[i0:i1] *= np.linspace(1, 0, i1 - i0)
     g[i1:i2] = 0
     fade = np.clip((total - np.arange(n) / SR) / (end_card + 0.6), 0, 1)
-    mus = mus * g * fade
+    # Zweiband-Ducking: unter der Stimme nur Mitten/Höhen −13 dB, Bass (< 150 Hz) höchstens −6 dB (Sprache bleibt frei, Sub bleibt)
+    low = lp(mus, 150, 4)
+    high = mus - low
+    g_low = np.maximum(g, 10 ** (-6 / 20) * (g > 0))
+    mus = (high * g + low * g_low) * fade
 
     fx = np.zeros(n)
     # Hook: Basstreffer auf „trillion“, Benachrichtigung auf „account“
     place(fx, sfx("pro_impact/deep"), wt("hook", "trillion") - 0.08, -3)
+    place(fx, lp(sfx("sub_drop/808"), 160), wt("hook", "trillion") - 0.05, -5)
+    place(fx, lp(sfx("sub_drop/808"), 160), m0, -7)
     place(fx, sfx("notify/m1"), wt("hook", "account") - 0.05, -10)
     place(fx, sfx("swipe/paper"), wt("hook", "account") + 0.1, -14)
     # Kassen-„ka-ching“ je Kauf
@@ -217,12 +225,14 @@ def main() -> None:
     # Friedhof: Wind + Glocke; Zelle: Metall-Schlag; Loop-Benachrichtigung auf „Could“
     place(fx, wind(scen["trap"]["endMs"] / 1000 - scen["trap"]["startMs"] / 1000 + 0.4), scen["trap"]["startMs"] / 1000, -20)
     place(fx, sfx("fit/bell/small_bell"), scen["trap"]["startMs"] / 1000 + 0.2, -14)
+    place(fx, sfx("cut_hit/punch"), wt("trap", "You'll", 0.4) - 0.01, -12)  # Schnitt zum Grabstein (earshot: Schnitt ohne Klang)
     place(fx, sfx("impact/metal"), scen["outro"]["startMs"] / 1000, -12)
     place(fx, sfx("notify/m1"), wt("outro", "Could", 0.6) + 0.25, -11)
     place(fx, sfx("pro_logo_sting/swell_sting"), last_end + 0.05, -12)
 
     # --- Whoosh auf jedem Schnitt (Szenen + Einstellungen + Montage) ---
-    cuts = [scen[s]["startMs"] / 1000 for s in scen if s != "hook"]
+    scene_cuts = {round(scen[s]["startMs"] / 1000, 3): s for s in scen if s != "hook"}
+    cuts = list(scene_cuts)
     for sid, lst in CUTS.items():
         s = scen[sid]
         t0, t1 = s["startMs"] / 1000, s["endMs"] / 1000
@@ -230,12 +240,19 @@ def main() -> None:
             hits = [c for c in caps if t0 - 0.06 <= c["startMs"] / 1000 < t1 and norm(c["text"]) == norm(w)]
             cuts.append(hits[nth - 1]["startMs"] / 1000 if len(hits) >= nth else t0 + frac * (t1 - t0))
     cuts += [m0 + (m1 - m0) * j / 8 for j in range(1, 8)]
-    kinds = ["whoosh_fast/tight", "swish/soft", "whoosh_fast/whip", "swish/flick"]
+    kinds = ["whoosh_fast/tight", "whoosh_fast/whip", "whoosh_fast/crisp", "whoosh_fast/tight"]
     cuts = sorted(set(round(c, 3) for c in cuts))
+    whips = {"car", "mansion", "trap"}  # Übergang „whip“ (6 Bilder vor/nach dem Schnitt) – Klang-Spitze am Beginn des Wischers
     for j, ct in enumerate(cuts):
+        sid = scene_cuts.get(round(ct, 3))
+        if sid:  # Szenenwechsel: kräftiger als Einstellungswechsel (earshot: 2 Szenenwechsel ohne Akzent)
+            w = sfx("whoosh_fast/whip")
+            apex = int(np.argmax(np.abs(w)))
+            place(fx, w, ct - (0.12 if sid in whips else 0.0) - apex / SR, -15)
+            continue
         w = sfx(kinds[j % len(kinds)])
         apex = int(np.argmax(np.abs(w)))
-        place(fx, w, ct - apex / SR, -19 if m0 <= ct < m1 else -21)
+        place(fx, w, ct - apex / SR, -18 if m0 <= ct < m1 else -19)
 
     # --- Summe: Stimme Mitte, Musik/FX leicht breit (Haas 12 ms) ---
     vox = v * 10 ** (2 / 20)
