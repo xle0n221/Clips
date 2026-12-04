@@ -251,3 +251,19 @@ Lessons:
 5. 3D: Gegenlicht-Sets brauchen Fülllicht von vorn (sonst Silhouetten); Stat-Karten oben (top 330), nicht über Gesichtern; Sprung-Düne verdeckt Figuren in Nachbar-Einstellungen → Set-Parameter.
 6. finalize.sh ergab nach AAC +0,8 dBFS → danach EQ −3,5 dB @ 6 kHz + 4×-überabgetasteter alimiter (−14,5 LUFS / −3,5 dBFS).
 7. Render 67 s 3D mit --concurrency=4: 33 Min.
+
+## PREVIOUS VIDEO (fertig 04.12.2026, angefügt)
+Title: Could You Spend a Trillion Dollars? (trillion, 3D + HUD-Balken „SPENT“, Erzähler im TAY-Klang)
+Length / cuts: 63,4 s inkl. End-Card 2 s; 36 Einstellungen (Ø 1,70 s, max 3,39 s), Montage 8 × 0,48 s; 145 W, 2,34 W/s
+Audit: Hook 9 · Vielfalt 9 · Schauspiel 8 · Lesbarkeit 9 · Konzept 9 · Humor 9 · Farbe 9 · Stimme 8 · Ton 9 · Länge 9 · Fakten 9 (docs/audit-trillion.md)
+Lessons:
+1. **ElevenLabs vorher prüfen:** Gratis-Tarif = 10.000 Zeichen/Monat und Bibliotheksstimmen per API gesperrt (402 `paid_plan_required`), eigene Stimmen gehen. Vor der Stimmwahl `account_get_usage` aufrufen und Zeichen des Skripts schätzen (hier ~850 nötig, 44 übrig).
+2. **Figurenstimme als Chatterbox-Vorlage:** ~10 s aus einer freigegebenen ElevenLabs-Aufnahme (zwei Zeilen, keine Flüche) → Testsätze p_real 0,93 wie das Original, gleiche Tonhöhe (112 Hz); ganze Spur trocken nur 0,73. Vorlage per earshot `compare` gegen die Originalzeilen wählen (tiefere Vorlage B gewann).
+3. **Whisper „repariert“ Zahlenketten:** „zero zero zero four“ (eine Null fehlte) wurde als „0.00004%“ erkannt → Aussprache-Prüfung mit unterdrückten Ziffern-Tokens (`narrator.qc_words`, make_episode/voice_fx) und Ziffernketten für die TTS in Zweiergruppen (`say`: „zero zero, zero zero, four“). Danach 4 Nullen in beiden Whisper-Modi.
+4. Satzende-Absenkung 7 dB über 0,7 s ließ das letzte Wort im Satzfluss kippen („You're not even trying“ → „you might even try it“) → 4,5 dB / 0,6 s und kurze, eindeutige Pointe („Rookie numbers.“).
+5. **Paket-Fakten trotzdem prüfen:** „Rome wasn't built yet“ war falsch (2.738 Jahre vor 2026 ≈ 712 v. Chr., überlieferte Gründung 753 v. Chr.).
+6. earshot critique: Sub 20–60 Hz zu dünn (−19,4 dB) → Zweiband-Ducking (unter der Stimme nur Mitten/Höhen −13 dB, Bass höchstens −6 dB) + Low-Shelf +7 dB → −16,8 dB; Szenenwechsel mit kräftigem Whoosh (−15 dB, bei Whip 0,12 s früher), Einstellungswechsel ≥ −19 dB → 23/23, 0 Schnitte ohne Klang.
+7. Drill-Preset war fest c-Moll / i–VI–iv–V (= TRX) → `music.render(key=…)` und `plan.bass` für eine eigene Variante (f-Moll, i–VII–VI–V, 140 BPM).
+8. HUD-Fehler: Kontostand rollt hoch, SPENT = T − Kontostand zeigte kurz „100 %“ → SPENT während des Hochzählens 0. Zahlen-Einblendungen, die den Untertitel wiederholen, ergeben 3 Text-Ebenen → weglassen.
+9. 3D-Lesbarkeit: breite Gebäude/Schiffe im Hochformat über Eck oder hochkant bauen (Villa 3 Etagen, Yacht von vorn-seitlich mit dunklem Rumpf); Kontaktabzug auf geschätzten Zeiten schon während der Vertonung spart einen Durchlauf.
+10. Render 63 s 3D, 1.902 Bilder, `--concurrency=4`: ~16 Min; Ton separat (`scripts/trillion_mix.py`) → Ton-Korrekturen ohne neuen Bild-Render.
