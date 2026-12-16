@@ -31,9 +31,9 @@
 #include "sprites.h"
 
 // RGB888 -> RGB565 zur Compile-Zeit
-constexpr uint16_t rgb(uint8_t r, uint8_t g, uint8_t b) {
-  return (uint16_t)(((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3));
-}
+// Als Makro statt Funktion, damit die automatische Prototyp-Erzeugung
+// der Arduino IDE nicht stoert.
+#define rgb(r, g, b) ((uint16_t)(((((uint16_t)(r)) & 0xF8) << 8) | ((((uint16_t)(g)) & 0xFC) << 3) | (((uint16_t)(b)) >> 3)))
 
 // ==================================================
 // 1. HARDWARE
